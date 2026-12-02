@@ -101,6 +101,8 @@ class AppLocalizations {
           'Are you sure you want to permanently delete your account? All your personal information, addresses, and order history will be deleted immediately. This action cannot be undone.',
       'delete_permanently': 'Delete Permanently',
       'account_deleted_success': 'Account deleted successfully',
+      'sign_in': 'Sign In',
+      'guest_user': 'Guest User',
       'help_desk': 'Help Desk',
       'terms_coming': 'Terms & Conditions coming soon!',
       'privacy_coming': 'Privacy Policy coming soon!',
@@ -132,9 +134,16 @@ class AppLocalizations {
 // LocationPage
       'select_your_location': 'Select Your Location',
       'location_description':
-          'We need to know your location in order to suggest nearby services',
-      'allow_location_access': 'Allow Location Access',
+          'Share your location to check delivery availability and suggest nearby products in your area.',
+      'allow_location_access': 'Continue',
       'enter_location_manually': 'Enter Location Manually',
+      'location_permission_title': 'Location Access',
+      'location_permission_settings_msg':
+          'Location access is turned off. You can enable it in Settings to detect your address automatically, or enter your location manually.',
+      'location_services_disabled_msg':
+          'Location services are currently turned off on your device. You can enable them in Settings or enter your location manually.',
+      'open_settings': 'Open Settings',
+      'confirm address': 'Confirm Address',
 // HomePage
       'location': 'Location',
       'categories': 'Categories',
@@ -243,7 +252,7 @@ class AppLocalizations {
       'review_feature': 'Review feature',
 
       // Onboarding
-      'brand_name': 'Modern Group',
+      'brand_name': 'Modern Grocery',
       'fresh_groceries': 'Fresh Groceries Just For You',
       'real_freshness': 'All Time Have Real Freshness',
       'for_your_needs': 'And Are Intended For Your Needs',
@@ -312,6 +321,8 @@ class AppLocalizations {
           'क्या आप वाकई अपना खाता स्थायी रूप से हटाना चाहते हैं? आपकी सभी व्यक्तिगत जानकारी, पते और ऑर्डर इतिहास तुरंत हटा दिए जाएंगे। इस कार्रवाई को पूर्ववत नहीं किया जा सकता है।',
       'delete_permanently': 'स्थायी रूप से हटाएं',
       'account_deleted_success': 'खाता सफलतापूर्वक हटा दिया गया',
+      'sign_in': 'साइन इन करें',
+      'guest_user': 'अतिथि उपयोगकर्ता',
       'help_desk': 'सहायता डेस्क',
       'terms_coming': 'नियम और शर्तें जल्द आ रहा है!',
       'privacy_coming': 'गोपनीयता नीति जल्द आ रहा है!',
@@ -375,9 +386,16 @@ class AppLocalizations {
 // LocationPage
       'select_your_location': 'अपना स्थान चुनें',
       'location_description':
-          'निकटवर्ती सेवाओं का सुझाव देने के लिए हमें आपके स्थान की जानकारी चाहिए',
-      'allow_location_access': 'स्थान पहुंच की अनुमति दें',
+          'अपने क्षेत्र में डिलीवरी उपलब्धता जांचने और नजदीकी उत्पाद देखने के लिए अपना स्थान साझा करें।',
+      'allow_location_access': 'जारी रखें',
       'enter_location_manually': 'स्थान मैन्युअल रूप से दर्ज करें',
+      'location_permission_title': 'स्थान अनुमति',
+      'location_permission_settings_msg':
+          'स्थान एक्सेस बंद है। अपना पता स्वचालित रूप से पहचानने के लिए आप इसे सेटिंग्स में चालू कर सकते हैं, या मैन्युअल रूप से पता दर्ज कर सकते हैं।',
+      'location_services_disabled_msg':
+          'आपके डिवाइस पर स्थान सेवाएं बंद हैं। आप उन्हें सेटिंग्स में चालू कर सकते हैं या मैन्युअल रूप से स्थान दर्ज कर सकते हैं।',
+      'open_settings': 'सेटिंग्स खोलें',
+      'confirm address': 'पता कन्फर्म करें',
 // HomePage
       'location': 'स्थान',
       'categories': 'श्रेणियाँ',
@@ -481,7 +499,7 @@ class AppLocalizations {
       'review_feature': 'समीक्षा सुविधा',
 
       // Onboarding
-      'brand_name': 'मॉडर्न ग्रुप',
+      'brand_name': 'मॉडर्न ग्रोसरी',
       'fresh_groceries': 'आपके लिए ताज़ी किराने की चीज़ें',
       'real_freshness': 'हमेशा वास्तविक ताज़गी',
       'for_your_needs': 'और आपकी ज़रूरतों के लिए हैं',
@@ -588,6 +606,8 @@ class AppLocalizations {
           'നിങ്ങളുടെ അക്കൗണ്ട് ശാശ്വതമായി ഇല്ലാതാക്കണമെന്ന് ഉറപ്പാണോ? നിങ്ങളുടെ വ്യക്തിഗത വിവരങ്ങൾ, വിലാസങ്ങൾ, ഓർഡർ ചരിത്രം എന്നിവ പൂർണ്ണമായി നീക്കം ചെയ്യപ്പെടും. ഈ പ്രവർത്തനം പഴയപടിയാക്കാൻ കഴിയില്ല.',
       'delete_permanently': 'ശാശ്വതമായി ഇല്ലാതാക്കുക',
       'account_deleted_success': 'അക്കൗണ്ട് വിജയകരമായി ഇല്ലാതാക്കി',
+      'sign_in': 'സൈൻ ഇൻ ചെയ്യുക',
+      'guest_user': 'അതിഥി ഉപയോക്താവ്',
       'help_desk': 'സഹായ ഡെസ്ക്',
       'terms_coming': 'നിബന്ധനകളും വ്യവസ്ഥകളും ഉടൻ വരുന്നു!',
       'privacy_coming': 'സ്വകാര്യതാ നയം ഉടൻ വരുന്നു!',
@@ -678,9 +698,16 @@ class AppLocalizations {
 // LocationPage
       'select_your_location': 'നിങ്ങളുടെ സ്ഥലം തിരഞ്ഞെടുക്കുക',
       'location_description':
-          'നിങ്ങളുടെ സ്ഥലം അറിയേണ്ടത് ആവശ്യമാണ് അടുത്തുള്ള സേവനങ്ങൾ നിർദ്ദേശിക്കാൻ',
-      'allow_location_access': 'സ്ഥല ആക്സസ് അനുവദിക്കുക',
+          'നിങ്ങളുടെ പ്രദേശത്തെ ഡെലിവറി ലഭ്യത പരിശോധിക്കാനും അടുത്തുള്ള ഉൽപ്പന്നങ്ങൾ കണ്ടെത്താനും നിങ്ങളുടെ സ്ഥലം പങ്കിടുക.',
+      'allow_location_access': 'തുടരുക',
       'enter_location_manually': 'സ്ഥലം മാനുവലായി നൽകുക',
+      'location_permission_title': 'ലൊക്കേഷൻ അനുമതി',
+      'location_permission_settings_msg':
+          'ലൊക്കേഷൻ ആക്സസ് ഓഫാണ്. വിലാസം സ്വയമേവ കണ്ടെത്താൻ സെറ്റിംഗ്സിൽ ഇത് ഓൺ ചെയ്യാം, അല്ലെങ്കിൽ വിലാസം മാനുവലായി നൽകാം.',
+      'location_services_disabled_msg':
+          'നിങ്ങളുടെ ഉപകരണത്തിൽ ലൊക്കേഷൻ സേവനങ്ങൾ ഓഫാണ്. സെറ്റിംഗ്സിൽ ഓൺ ചെയ്യുകയോ സ്ഥലം മാനുവലായി നൽകുകയോ ചെയ്യാം.',
+      'open_settings': 'സെറ്റിംഗ്സ് തുറക്കുക',
+      'confirm address': 'വിലാസം സ്ഥിരീകരിക്കുക',
 // Login/Enter Screen
       'skip': 'ഒഴിവാക്കുക',
       'skip_warning_title': 'ലോഗിൻ ഒഴിവാക്കണോ?',
@@ -751,7 +778,7 @@ class AppLocalizations {
       'review_feature': 'അവലോകന സവിശേഷത',
 
 // Onboarding
-      'brand_name': 'മോഡേൺ ഗ്രൂപ്പ്',
+      'brand_name': 'മോഡേൺ ഗ്രോസറി',
       'fresh_groceries': 'നിങ്ങൾക്കായി പുതിയ പലചരക്ക് സാധനങ്ങൾ',
       'real_freshness': 'എല്ലായ്പ്പോഴും യഥാർത്ഥ പുതുമ',
       'for_your_needs': 'നിങ്ങളുടെ ആവശ്യങ്ങൾക്കായി ഉദ്ദേശിച്ചിരിക്കുന്നു',

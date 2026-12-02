@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:http/http.dart' as http;
 import 'package:modern_grocery/bloc/User/userprofile/userprofile_bloc.dart';
+import 'package:modern_grocery/main.dart';
 import 'package:modern_grocery/services/language_service.dart';
 import 'package:modern_grocery/ui/auth_/enter_screen.dart';
+import 'package:modern_grocery/ui/order/my_orders_page.dart';
 import 'package:modern_grocery/ui/settings/Edit_profile.dart';
 import 'package:modern_grocery/ui/settings/about_us_page.dart';
 import 'package:modern_grocery/ui/settings/help_desk_page.dart';
@@ -13,7 +16,6 @@ import 'package:modern_grocery/ui/settings/privacy_policy_page.dart';
 import 'package:modern_grocery/ui/settings/terms_conditions_page.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:modern_grocery/repositery/api/api_client.dart';
 
 import 'my_address_page.dart';
 import '../../widgets/utils.dart';
@@ -27,13 +29,26 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfilePageState extends State<ProfilePage>
     with AutomaticKeepAliveClientMixin {
+  bool _isLoggedIn = true;
+
   @override
   bool get wantKeepAlive => true;
 
   @override
   void initState() {
     super.initState();
+    _loadSessionAndProfile();
+  }
+
+  Future<void> _loadSessionAndProfile() async {
+    final prefs = await SharedPreferences.getInstance();
+    final token = prefs.getString('token');
+    final hasSession = token != null && token.isNotEmpty;
+    if (!mounted) return;
+    setState(() => _isLoggedIn = hasSession);
+    if (hasSession) {
       BlocProvider.of<UserprofileBloc>(context).add(fetchUserprofile());
+    }
   }
 
   Future<void> _logoutUser(BuildContext context) async {
@@ -130,14 +145,23 @@ class _ProfilePageState extends State<ProfilePage>
       ),
     );
 
-    try {
-      final ApiClient apiClient = ApiClient();
-      await apiClient.invokeAPI('/user/delete-account', 'DELETE', null);
-    } catch (e) {
-      print('Delete account API attempted: $e');
+    final prefs = await SharedPreferences.getInstance();
+    final token = prefs.getString('token');
+
+    if (token != null && token.isNotEmpty) {
+      try {
+        await http.delete(
+          Uri.parse('$basePath/user/delete-account'),
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer $token',
+          },
+        ).timeout(const Duration(seconds: 10));
+      } catch (e) {
+        debugPrint('Delete account request attempted: $e');
+      }
     }
 
-    final prefs = await SharedPreferences.getInstance();
     await prefs.clear();
 
     if (!context.mounted) return;
@@ -195,7 +219,9 @@ class _ProfilePageState extends State<ProfilePage>
                       );
                     }
 
-                    String userName = languageService.getString("user_name");
+                    String userName = _isLoggedIn
+                        ? languageService.getString("user_name")
+                        : languageService.getString("guest_user");
                     String? profileImageUrl;
 
                     if (state is Userprofileloaded) {
@@ -243,23 +269,33 @@ class _ProfilePageState extends State<ProfilePage>
                 // Sections
                 buildSection(
                     languageService, languageService.getString("general"), [
-                  buildListTile(
-                      Icons.person, languageService.getString("profile"),
-                      onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => EditProfilePage()),
-                    );
-                  }),
-                  buildListTile(Icons.location_on,
-                      languageService.getString("my_address"), onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => const MyAddressPage()),
-                    );
-                  }),
+                  if (_isLoggedIn) ...[
+                    buildListTile(
+                        Icons.person, languageService.getString("profile"),
+                        onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => EditProfilePage()),
+                      );
+                    }),
+                    buildListTile(Icons.shopping_bag_outlined,
+                        languageService.getString("my_orders"), onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const MyOrdersPage()),
+                      );
+                    }),
+                    buildListTile(Icons.location_on,
+                        languageService.getString("my_address"), onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const MyAddressPage()),
+                      );
+                    }),
+                  ],
                   buildListTile(
                       Icons.language, languageService.getString("language"),
                       onTap: () {
@@ -271,64 +307,63 @@ class _ProfilePageState extends State<ProfilePage>
                   }),
                 ]),
                 buildSection(languageService,
-                    languageService.getString("personal_activity"), [
-                  buildListTile(Icons.account_balance_wallet,
-                      languageService.getString("wallet_points"), onTap: () {
-                    Utils.showToast(languageService.getString("wallet_coming"));
-                  }),
-                  buildListTile(Icons.rate_review,
-                      languageService.getString("customer_review"), onTap: () {
-                    Utils.showToast(languageService.getString("review_coming"));
-                  }),
-                ]),
-                buildSection(
-                    languageService, languageService.getString("account_settings"), [
-                  buildListTile(
-                      Icons.logout, languageService.getString("logout"),
-                      onTap: () {
-                    showDialog(
-                      context: context,
-                      builder: (context) => AlertDialog(
-                        backgroundColor: Colors.black,
-                        title: Text(
-                          languageService.getString("logout"),
-                          style: GoogleFonts.poppins(color: Colors.white),
-                        ),
-                        content: Text(
-                          languageService.getString("logout_confirm"),
-                          style: GoogleFonts.poppins(color: Colors.white70),
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                            child: Text(
-                              languageService.getString("cancel"),
-                              style: GoogleFonts.poppins(color: Colors.white),
-                            ),
+                    languageService.getString("account_settings"), [
+                  if (_isLoggedIn) ...[
+                    buildListTile(
+                        Icons.logout, languageService.getString("logout"),
+                        onTap: () {
+                      showDialog(
+                        context: context,
+                        builder: (context) => AlertDialog(
+                          backgroundColor: Colors.black,
+                          title: Text(
+                            languageService.getString("logout"),
+                            style: GoogleFonts.poppins(color: Colors.white),
                           ),
-                          TextButton(
-                            onPressed: () async {
-                              _logoutUser(context);
-                            },
-                            child: Text(
-                              languageService.getString("logout"),
-                              style: GoogleFonts.poppins(color: Colors.red),
-                            ),
+                          content: Text(
+                            languageService.getString("logout_confirm"),
+                            style: GoogleFonts.poppins(color: Colors.white70),
                           ),
-                        ],
-                      ),
-                    );
-                  }),
-                  buildListTile(
-                      Icons.delete_forever,
-                      languageService.getString("delete_account"),
-                      iconColor: Colors.redAccent,
-                      textColor: Colors.redAccent,
-                      onTap: () {
-                    _showDeleteAccountDialog(context, languageService);
-                  }),
+                          actions: [
+                            TextButton(
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
+                              child: Text(
+                                languageService.getString("cancel"),
+                                style: GoogleFonts.poppins(color: Colors.white),
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () async {
+                                _logoutUser(context);
+                              },
+                              child: Text(
+                                languageService.getString("logout"),
+                                style: GoogleFonts.poppins(color: Colors.red),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }),
+                    buildListTile(
+                        Icons.delete_forever,
+                        languageService.getString("delete_account"),
+                        iconColor: Colors.redAccent,
+                        textColor: Colors.redAccent,
+                        onTap: () {
+                      _showDeleteAccountDialog(context, languageService);
+                    }),
+                  ] else
+                    buildListTile(
+                        Icons.login, languageService.getString("sign_in"),
+                        onTap: () {
+                      Navigator.of(context).pushAndRemoveUntil(
+                        MaterialPageRoute(builder: (_) => const EnterScreen()),
+                        (_) => false,
+                      );
+                    }),
                 ]),
                 buildSection(
                     languageService, languageService.getString("help_desk"), [

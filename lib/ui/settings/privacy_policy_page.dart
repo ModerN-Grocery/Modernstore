@@ -65,7 +65,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                 ),
                 Center(
                   child: Text(
-                    "Last updated: October 2026",
+                    "Last updated: December 2026",
                     style: GoogleFonts.inter(
                       color: const Color(0xFFFCF8E8).withValues(alpha: 0.6),
                       fontSize: 13.sp,
@@ -74,7 +74,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                 ),
                 SizedBox(height: 24.h),
                 Text(
-                  "Modern Store is committed to protecting your privacy. This policy outlines how we collect, use, and protect your personal data when you use our grocery shopping and delivery app.",
+                  "Modern Store is committed to protecting your privacy. This policy outlines how we collect, use, and protect your personal data when you use our grocery shopping and delivery app. We do not track you across third-party apps or websites.",
                   style: GoogleFonts.inter(
                     color: const Color(0xFFFCF8E8),
                     fontSize: 14.sp,
@@ -86,50 +86,51 @@ class PrivacyPolicyPage extends StatelessWidget {
                   number: "1",
                   title: "Information We Collect",
                   items: [
-                    "Phone Number: Collected as your primary account identifier for secure SMS OTP authentication.",
-                    "Customer Name: Used to personalize invoices, account details, and delivery receipts.",
-                    "Delivery Addresses & GPS: Street names, house numbers, and GPS pinpoints to enable delivery riders to reach your location accurately.",
+                    "Phone Number: Collected as your primary account identifier for secure OTP authentication and order coordination.",
+                    "Customer Name: Used to personalize your account details, invoices, and delivery receipts.",
+                    "Delivery Addresses & Location: Street names, landmarks, and optional GPS coordinates to check delivery availability and enable riders to reach your doorstep.",
                     "Order History: Items purchased, quantities, billing totals, and delivery timestamps.",
-                    "Device & Push Tokens: Device model, OS version, and Firebase Cloud Messaging (FCM) token for real-time delivery tracking alerts.",
+                    "Device & Push Tokens: Firebase Cloud Messaging (FCM) token used solely for real-time order status alerts.",
                   ],
                 ),
                 _buildSectionCard(
                   number: "2",
                   title: "How We Use Your Information",
                   items: [
-                    "Account authentication and instant OTP verification.",
-                    "Processing, packaging, and dispatching your grocery orders.",
-                    "Coordinating with delivery drivers for doorstep delivery.",
+                    "Account authentication and OTP verification.",
+                    "Processing, packaging, and fulfilling your grocery orders.",
+                    "Coordinating with our store delivery staff for doorstep delivery.",
                     "Real-time order status notifications (Order Placed, Out for Delivery, Completed).",
                     "Assisting with customer support queries, refunds, and replacements.",
                   ],
                 ),
                 _buildSectionCard(
                   number: "3",
-                  title: "Data Sharing & Third Parties",
+                  title: "Data Sharing & No Tracking",
                   items: [
-                    "We do not sell, rent, or trade your personal data to advertisers or third-party marketers.",
-                    "Delivery Partners: We share only the recipient's name, phone number, and delivery address strictly for order drop-off.",
-                    "Infrastructure Partners: Trusted service providers such as Firebase (Push Notifications) and SMS gateways.",
-                    "Legal Authorities: Shared only when strictly required by applicable Indian law.",
+                    "No Third-Party Tracking: We do not track users across other companies' apps or websites, and we do not use your data for third-party advertising or data brokers.",
+                    "We do not sell, rent, or trade your personal data.",
+                    "Delivery Fulfillment: Only your recipient name, phone number, and delivery address are used internally by Modern Store delivery staff to complete your order.",
+                    "Infrastructure Providers: Trusted technical services such as Firebase (Push Notifications) and OTP messaging gateways, used strictly for app functionality.",
+                    "Legal Authorities: Shared only when strictly required by applicable law.",
                   ],
                 ),
                 _buildSectionCard(
                   number: "4",
                   title: "Device Permissions",
                   items: [
-                    "Location: Used to pinpoint your delivery address on the map for accurate driver routing.",
-                    "Camera & Photos: Used optionally when updating your profile photo or uploading product feedback.",
-                    "Notifications: Used to deliver timely order status updates and delivery notices.",
+                    "Location (Optional): Used when you choose to share your location to detect your delivery address or check service availability. You can also enter your address manually.",
+                    "Camera & Photos (Optional): Used only when you choose to upload or update your profile photo.",
+                    "Notifications (Optional): Used to deliver order status updates and delivery notices.",
                   ],
                 ),
                 _buildSectionCard(
                   number: "5",
                   title: "Data Security & Account Deletion",
                   items: [
-                    "Network Security: All client-server communications are protected using secure HTTPS encryption.",
-                    "Authentication: Secured with encrypted JSON Web Tokens (JWT).",
-                    "Right to Delete: You have the right to request deletion of your account and personal data at any time under Profile settings or by emailing support.",
+                    "Data Protection: Client-server communications use encrypted JSON Web Token (JWT) authentication and restricted server access controls.",
+                    "In-App Account Deletion: You can permanently delete your account and associated personal data at any time directly inside the app under Profile > Account Settings > Delete Account.",
+                    "Support Requests: You may also contact modernstoreputhupparamba@gmail.com for any privacy or data removal questions.",
                   ],
                 ),
                 SizedBox(height: 10.h),

@@ -26,8 +26,17 @@ class _ManualLocationState extends State<ManualLocation> {
   @override
   void initState() {
     super.initState();
+    _fetchIfAlreadyPermitted();
+  }
 
-    _getCurrentLocation();
+  Future<void> _fetchIfAlreadyPermitted() async {
+    try {
+      final permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.whileInUse ||
+          permission == LocationPermission.always) {
+        await _getCurrentLocation();
+      }
+    } catch (_) {}
   }
 
   Future<void> _getCurrentLocation() async {
@@ -69,13 +78,16 @@ class _ManualLocationState extends State<ManualLocation> {
         position.latitude,
         position.longitude,
       );
-      Placemark place = placemarks[0];
-      String address =
-          "${place.street}, ${place.locality}, ${place.postalCode}, ${place.country}";
+      if (!mounted) return;
+      if (placemarks.isNotEmpty) {
+        Placemark place = placemarks[0];
+        String address =
+            "${place.street}, ${place.locality}, ${place.postalCode}, ${place.country}";
 
-      setState(() {
-        currentLocation = address;
-      });
+        setState(() {
+          currentLocation = address;
+        });
+      }
     } catch (e) {
       final languageService =
           Provider.of<LanguageService>(context, listen: false);
@@ -86,6 +98,18 @@ class _ManualLocationState extends State<ManualLocation> {
   }
 
   void _showSnack(String message, {String? actionLabel, VoidCallback? action}) {
+    if (action != null && actionLabel != null && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(message),
+          action: SnackBarAction(
+            label: actionLabel,
+            onPressed: action,
+          ),
+        ),
+      );
+      return;
+    }
     Utils.showToast(message);
   }
 
@@ -208,6 +232,10 @@ class _ManualLocationState extends State<ManualLocation> {
             setState(() {
               selectedAddressType = val!;
             });
+            if (val == 'current' &&
+                currentLocation == "Use My Current Location") {
+              _getCurrentLocation();
+            }
           },
           activeColor: const Color(0xFFF5E9B5),
           title: Text(
