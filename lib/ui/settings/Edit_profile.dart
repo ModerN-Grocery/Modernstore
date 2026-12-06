@@ -13,6 +13,7 @@ import 'package:modern_grocery/bloc/upload_image/upload_image_bloc.dart';
 import 'package:modern_grocery/repositery/model/user/getUserDlvAddresses.dart';
 import 'package:modern_grocery/repositery/model/user/getUserProfile.dart';
 import 'package:modern_grocery/services/language_service.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import '../../widgets/utils.dart';
 
 class EditProfilePage extends StatefulWidget {
@@ -221,10 +222,12 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             ),
                             centerTitle: true,
                           ),
-                          body: Padding(
+                          body: SingleChildScrollView(
                             padding: EdgeInsets.symmetric(
                                 horizontal: 20.w, vertical: 10.h),
-                            child: Column(
+                            child: ResponsiveBody(
+                              maxWidth: 640,
+                              child: Column(
                               children: [
                                 SizedBox(height: 20.h),
                                 GestureDetector(
@@ -380,6 +383,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                   ),
                                 ),
                               ],
+                            ),
                             ),
                           ),
                         );

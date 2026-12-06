@@ -8,6 +8,7 @@ import 'package:shimmer/shimmer.dart';
 import '../../bloc/Stocks/GetAll_Inventory/get_all_stock_bloc.dart';
 import '../../repositery/model/Inventory/getAllnventory.dart';
 import '../../services/stock_excel_service.dart';
+import '../../widgets/responsive.dart';
 import '../../widgets/utils.dart';
 import 'add_stock_page.dart';
 
@@ -96,15 +97,18 @@ class _AdminStockState extends State<AdminStock> {
     return Scaffold(
       backgroundColor: const Color(0XFF0A0909),
       body: SafeArea(
-        child: Column(
-          children: [
-            SizedBox(height: 20.h),
-            // _buildAppBar(),
-            SizedBox(height: 20.h),
-            _buildSearchBar(),
-            SizedBox(height: 20.h),
-            Expanded(child: _buildStockBloc()),
-          ],
+        child: ResponsiveBody(
+          maxWidth: 1000,
+          child: Column(
+            children: [
+              SizedBox(height: 20.h),
+              // _buildAppBar(),
+              SizedBox(height: 20.h),
+              _buildSearchBar(),
+              SizedBox(height: 20.h),
+              Expanded(child: _buildStockBloc()),
+            ],
+          ),
         ),
       ),
     );

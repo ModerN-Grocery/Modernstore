@@ -11,6 +11,7 @@ import 'package:modern_grocery/services/language_service.dart'; // Add this impo
 import 'package:modern_grocery/ui/products/Product_list.dart';
 import 'package:modern_grocery/ui/products/product_details.dart';
 import 'package:modern_grocery/widgets/app_color.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:shimmer/shimmer.dart';
 
 class SearchPage extends StatefulWidget {
@@ -68,12 +69,16 @@ void _onSearchChanged() {
     super.build(context);
     return Scaffold(
       backgroundColor: const Color(0xFF0A0909),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 30.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: 72.h),
+      body: SafeArea(
+        child: ResponsiveBody(
+          maxWidth: 1120,
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+                horizontal: Responsive.isTablet(context) ? 28 : 20.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: 16.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -135,6 +140,8 @@ void _onSearchChanged() {
                   : _buildCategoryGrid(),
             ),
           ],
+            ),
+          ),
         ),
       ),
     );
@@ -160,10 +167,11 @@ void _onSearchChanged() {
                     style: GoogleFonts.poppins(color: Colors.white)));
           }
           return GridView.builder(
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: 20,
-              mainAxisSpacing: 20,
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: Responsive.gridColumns(context),
+              crossAxisSpacing: 16.w,
+              mainAxisSpacing: 16.h,
+              childAspectRatio: 1.0,
             ),
             itemCount: categories.length,
             itemBuilder: (context, index) {
@@ -267,10 +275,10 @@ void _onSearchChanged() {
     return GridView.builder(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        childAspectRatio: 0.63,
-        crossAxisSpacing: 10.w,
-        mainAxisSpacing: 10.h,
+        crossAxisCount: Responsive.gridColumns(context),
+        mainAxisExtent: Responsive.productMainAxisExtent(context),
+        crossAxisSpacing: 12.w,
+        mainAxisSpacing: 12.h,
       ),
       itemCount: products.length,
       itemBuilder: (context, index) {
@@ -287,10 +295,10 @@ void _onSearchChanged() {
   Widget _buildShimmerGrid() {
     return GridView.builder(
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
+        crossAxisCount: Responsive.gridColumns(context),
         childAspectRatio: 0.9,
-        crossAxisSpacing: 10.w,
-        mainAxisSpacing: 10.h,
+        crossAxisSpacing: 12.w,
+        mainAxisSpacing: 12.h,
       ),
       itemCount: 8,
       itemBuilder: (context, index) => Shimmer.fromColors(

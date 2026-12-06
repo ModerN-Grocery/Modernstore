@@ -88,9 +88,19 @@ class MyApp extends StatelessWidget {
       create: (context) => LanguageService(),
       child: Consumer<LanguageService>(
         builder: (context, languageService, child) {
+          final size = MediaQuery.sizeOf(context);
+          final bool isTablet = size.shortestSide >= 600;
+          final Size effectiveDesignSize = isTablet
+              ? Size(size.width / 1.12, size.height / 1.12)
+              : Size(
+                  size.width < 360 ? 360 : 430,
+                  size.height < 780 ? (size.height / 0.86) : 917,
+                );
+
           return ScreenUtilInit(
-            designSize: const Size(430, 917),
+            designSize: effectiveDesignSize,
             minTextAdapt: true,
+            splitScreenMode: true,
             builder: (context, child) {
               return MultiBlocProvider(
                 providers: [
@@ -229,6 +239,17 @@ class MyApp extends StatelessWidget {
                 child: MaterialApp(
                   debugShowCheckedModeBanner: false,
                   title: 'Modern Grocery',
+                  builder: (context, widget) {
+                    final media = MediaQuery.of(context);
+                    final clampedScale =
+                        media.textScaler.scale(1.0).clamp(0.85, 1.25);
+                    return MediaQuery(
+                      data: media.copyWith(
+                        textScaler: TextScaler.linear(clampedScale),
+                      ),
+                      child: widget ?? const SizedBox.shrink(),
+                    );
+                  },
                   theme: ThemeData(
                     useMaterial3: true,
                     snackBarTheme: SnackBarThemeData(

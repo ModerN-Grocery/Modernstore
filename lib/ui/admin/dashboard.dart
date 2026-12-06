@@ -22,6 +22,7 @@ import 'package:modern_grocery/ui/admin/order_history.dart';
 import 'package:modern_grocery/ui/admin/upload_recentpage.dart';
 import 'package:modern_grocery/widgets/app_color.dart';
 import 'package:modern_grocery/widgets/fontstyle.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
@@ -61,7 +62,9 @@ class _DashboardState extends State<Dashboard> {
             final isTablet = constraints.maxWidth > 600;
             return SingleChildScrollView(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Column(
+              child: ResponsiveBody(
+                maxWidth: 1120,
+                child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: 20.h),
@@ -91,6 +94,7 @@ class _DashboardState extends State<Dashboard> {
                   ],
                   SizedBox(height: 20.h),
                 ],
+              ),
               ),
             );
           },
@@ -427,7 +431,7 @@ class _DashboardState extends State<Dashboard> {
         final data = state.dashboardModel.data;
 
         return GridView.count(
-          crossAxisCount: 2,
+          crossAxisCount: Responsive.isWide(context) ? 4 : 2,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           mainAxisSpacing: 12,
@@ -492,7 +496,7 @@ class _DashboardState extends State<Dashboard> {
 
       // ✅ Shimmer Loading Grid
       return GridView.count(
-        crossAxisCount: 2,
+        crossAxisCount: Responsive.isWide(context) ? 4 : 2,
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         mainAxisSpacing: 12,

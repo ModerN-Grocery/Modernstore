@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:modern_grocery/bloc/delivery_/addDeliveryAddress/add_delivery_address_bloc.dart';
 import 'package:modern_grocery/services/language_service.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../widgets/utils.dart';
@@ -66,7 +67,9 @@ class _AddNewAddressPageState extends State<AddNewAddressPage> {
                 body: SingleChildScrollView(
                   padding:
                       EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
-                  child: Form(
+                  child: ResponsiveBody(
+                    maxWidth: 640,
+                    child: Form(
                     key: _formKey,
                     child: Column(
                       children: [
@@ -132,6 +135,7 @@ class _AddNewAddressPageState extends State<AddNewAddressPage> {
                                 ),
                         ),
                       ],
+                    ),
                     ),
                   ),
                 ),

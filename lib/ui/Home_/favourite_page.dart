@@ -10,6 +10,7 @@ import 'package:modern_grocery/services/language_service.dart';
 import 'package:modern_grocery/ui/bottom_navigationbar.dart';
 import 'package:modern_grocery/ui/cart_/success_cart.dart';
 import 'package:modern_grocery/widgets/app_color.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -91,11 +92,14 @@ class _FavouritePageState extends State<FavouritePage>
           },
           child: Scaffold(
             backgroundColor: Color(0XFF0A0909),
-            body: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Column(
-                children: [
-                  SizedBox(height: 64.h),
+            body: SafeArea(
+              child: ResponsiveBody(
+                maxWidth: 860,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Column(
+                    children: [
+                      SizedBox(height: 12.h),
                   Row(
                     children: [
                       // SizedBox(width: 24.w),
@@ -340,6 +344,8 @@ class _FavouritePageState extends State<FavouritePage>
                     return Container();
                   }),
                 ],
+              ),
+              ),
               ),
             ),
           ),

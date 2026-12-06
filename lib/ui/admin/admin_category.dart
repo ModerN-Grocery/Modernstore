@@ -14,6 +14,7 @@ import 'package:shimmer/shimmer.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 import '../../bloc/Categories_/Edit_category/edit_category_bloc.dart';
+import '../../widgets/responsive.dart';
 import '../../widgets/utils.dart';
 
 // Assuming Category is a class within GetAllCategoriesModel
@@ -133,7 +134,9 @@ class _AdminCategoryState extends State<AdminCategory> {
     return Scaffold(
       backgroundColor: Colors.black,
       body: SafeArea(
-        child: Padding(
+        child: ResponsiveBody(
+          maxWidth: 1120,
+          child: Padding(
           padding: EdgeInsets.all(16.w),
           child: Column(
             children: [
@@ -145,6 +148,7 @@ class _AdminCategoryState extends State<AdminCategory> {
               SizedBox(height: 20.h),
               _buildCategoryGrid(),
             ],
+          ),
           ),
         ),
       ),

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:modern_grocery/localization/app_localizations.dart';
 import 'package:modern_grocery/services/language_service.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:provider/provider.dart';
 
 class YourLocation extends StatefulWidget {
@@ -19,12 +20,20 @@ class _YourLocationState extends State<YourLocation> {
 
     return Scaffold(
       backgroundColor: const Color(0XFF0A0909),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 49.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: 168.h),
+      appBar: AppBar(
+        backgroundColor: const Color(0XFF0A0909),
+        elevation: 0,
+        leading: const BackButton(color: Color(0xFFFCF8E8)),
+      ),
+      body: SafeArea(
+        child: ResponsiveBody(
+          maxWidth: 560,
+          child: SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: 24.h),
             Text(
               AppLocalizations.getString('enter_your_location', lang),
               style: GoogleFonts.poppins(
@@ -78,6 +87,8 @@ class _YourLocationState extends State<YourLocation> {
               ],
             ),
           ],
+            ),
+          ),
         ),
       ),
     );

@@ -6,6 +6,7 @@ import 'package:modern_grocery/ui/Home_/home_page.dart';
 import 'package:modern_grocery/ui/Home_/profile_page.dart';
 import 'package:modern_grocery/ui/Home_/search_page.dart';
 import 'package:modern_grocery/widgets/app_color.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 
 class NavigationBarWidget extends StatefulWidget {
   final int initialIndex;
@@ -125,58 +126,117 @@ class _NavigationBarWidgetState extends State<NavigationBarWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final bool isWide = Responsive.isWide(context);
+    final Widget pageView = PageView(
+      controller: _pageController,
+      physics: const NeverScrollableScrollPhysics(),
+      onPageChanged: (index) {
+        setState(() => _currentPageIndex = index);
+      },
+      children: [
+        HomePage(onFavTap: () => _onItemTapped(2)),
+        SearchPage(onFavTap: () => _onItemTapped(2)),
+        FavouritePage(onFavTap: () => _onItemTapped(3)),
+        CartPage(),
+        ProfilePage(),
+      ],
+    );
+
     return WillPopScope(
       onWillPop: _onWillPop,
       child: Scaffold(
         backgroundColor: appColor.textColor,
-        body: PageView(
-          controller: _pageController,
-          physics: const NeverScrollableScrollPhysics(),
-          onPageChanged: (index) {
-            setState(() => _currentPageIndex = index);
-          },
-          children: [
-            HomePage(onFavTap: () => _onItemTapped(2)),
-            SearchPage(onFavTap: () => _onItemTapped(2)),
-            FavouritePage(onFavTap: () => _onItemTapped(3)),
-            CartPage(),
-            ProfilePage(),
-          ],
-        ),
-        bottomNavigationBar: Theme(
-          data: Theme.of(context).copyWith(
-            canvasColor: appColor.textColor,
-          ),
-          child: BottomNavigationBar(
-            currentIndex: _currentPageIndex,
-            selectedItemColor: Colors.black,
-            unselectedItemColor: const Color(0x80000000),
-            elevation: 8,
-            onTap: _onItemTapped,
-            items: const [
-              BottomNavigationBarItem(
-                icon: Icon(Icons.home),
-                label: 'Home',
+        body: isWide
+            ? Row(
+                children: [
+                  NavigationRail(
+                    selectedIndex: _currentPageIndex,
+                    onDestinationSelected: _onItemTapped,
+                    backgroundColor: appColor.textColor,
+                    indicatorColor: Colors.black.withValues(alpha: 0.12),
+                    labelType: NavigationRailLabelType.all,
+                    selectedIconTheme:
+                        const IconThemeData(color: Colors.black),
+                    unselectedIconTheme:
+                        const IconThemeData(color: Color(0x80000000)),
+                    selectedLabelTextStyle: GoogleFonts.poppins(
+                      color: Colors.black,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 12,
+                    ),
+                    unselectedLabelTextStyle: GoogleFonts.poppins(
+                      color: const Color(0x80000000),
+                      fontSize: 12,
+                    ),
+                    destinations: const [
+                      NavigationRailDestination(
+                        icon: Icon(Icons.home_outlined),
+                        selectedIcon: Icon(Icons.home),
+                        label: Text('Home'),
+                      ),
+                      NavigationRailDestination(
+                        icon: Icon(Icons.search),
+                        label: Text('Search'),
+                      ),
+                      NavigationRailDestination(
+                        icon: Icon(Icons.favorite_outline),
+                        selectedIcon: Icon(Icons.favorite),
+                        label: Text('Favorites'),
+                      ),
+                      NavigationRailDestination(
+                        icon: Icon(Icons.shopping_cart_outlined),
+                        selectedIcon: Icon(Icons.shopping_cart),
+                        label: Text('Cart'),
+                      ),
+                      NavigationRailDestination(
+                        icon: Icon(Icons.person_outlined),
+                        selectedIcon: Icon(Icons.person),
+                        label: Text('Profile'),
+                      ),
+                    ],
+                  ),
+                  const VerticalDivider(
+                      thickness: 1, width: 1, color: Color(0x26000000)),
+                  Expanded(child: pageView),
+                ],
+              )
+            : pageView,
+        bottomNavigationBar: isWide
+            ? null
+            : Theme(
+                data: Theme.of(context).copyWith(
+                  canvasColor: appColor.textColor,
+                ),
+                child: BottomNavigationBar(
+                  currentIndex: _currentPageIndex,
+                  selectedItemColor: Colors.black,
+                  unselectedItemColor: const Color(0x80000000),
+                  elevation: 8,
+                  onTap: _onItemTapped,
+                  items: const [
+                    BottomNavigationBarItem(
+                      icon: Icon(Icons.home),
+                      label: 'Home',
+                    ),
+                    BottomNavigationBarItem(
+                      icon: Icon(Icons.search),
+                      label: 'Search',
+                    ),
+                    BottomNavigationBarItem(
+                      icon: Icon(Icons.favorite),
+                      label: 'Favorites',
+                    ),
+                    BottomNavigationBarItem(
+                      icon: Icon(Icons.shopping_cart_outlined),
+                      label: 'Cart',
+                    ),
+                    BottomNavigationBarItem(
+                      icon: Icon(Icons.person_outlined),
+                      label: 'Profile',
+                    ),
+                  ],
+                ),
               ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.search),
-                label: 'Search',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.favorite),
-                label: 'Favorites',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.shopping_cart_outlined),
-                label: 'Cart',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.person_outlined),
-                label: 'Profile',
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

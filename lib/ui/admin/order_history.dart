@@ -8,6 +8,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import 'package:shimmer/shimmer.dart';
+import '../../widgets/responsive.dart';
 import 'admin_order_details_page.dart';
 
 class OrderHistory extends StatefulWidget {
@@ -30,11 +31,14 @@ class _OrderHistoryState extends State<OrderHistory> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0XFF0A0909),
-      body: Column(
-        children: [
-          SizedBox(height: 44.h),
-          _buildAppBar(),
-          SizedBox(height: 40.h),
+      body: SafeArea(
+        child: ResponsiveBody(
+          maxWidth: 1000,
+          child: Column(
+            children: [
+              SizedBox(height: 16.h),
+              _buildAppBar(),
+              SizedBox(height: 24.h),
           _buildSearchBar(),
           if (_selectedFilter != 'All') ...[
             SizedBox(height: 10.h),
@@ -78,6 +82,8 @@ class _OrderHistoryState extends State<OrderHistory> {
           SizedBox(height: 16.h),
           _buildOrderHistoryBloc(),
         ],
+          ),
+        ),
       ),
     );
   }

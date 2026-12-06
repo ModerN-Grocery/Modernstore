@@ -11,6 +11,7 @@ import 'package:modern_grocery/ui/auth_/verify_screen.dart';
 import 'package:modern_grocery/ui/location/location_page.dart';
 import 'package:modern_grocery/widgets/app_color.dart';
 import 'package:modern_grocery/widgets/fontstyle.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../widgets/utils.dart';
@@ -98,9 +99,12 @@ class _EnterScreenState extends State<EnterScreen> {
             backgroundColor: appColor.backgroundColor, // Use appColor
             body: SafeArea(
               child: SingleChildScrollView(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 0.05 * screenWidth),
-                  child: Column(
+                child: ResponsiveBody(
+                  maxWidth: 540,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                        horizontal: Responsive.isTablet(context) ? 24 : 20.w),
+                    child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(height: 0.05 * screenHeight),
@@ -480,6 +484,7 @@ class _EnterScreenState extends State<EnterScreen> {
                       ),
                     ],
                   ),
+                ),
                 ),
               ),
             ),

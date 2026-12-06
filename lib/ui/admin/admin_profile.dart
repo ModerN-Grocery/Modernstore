@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:modern_grocery/ui/auth_/enter_screen.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AdminProfile extends StatefulWidget {
@@ -60,7 +61,9 @@ class _AdminProfileState extends State<AdminProfile> {
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
-        child: Column(
+        child: ResponsiveBody(
+          maxWidth: 680,
+          child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
      
@@ -146,6 +149,7 @@ class _AdminProfileState extends State<AdminProfile> {
               },
             ),
           ],
+        ),
         ),
       ),
     );

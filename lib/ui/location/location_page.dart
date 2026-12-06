@@ -4,6 +4,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:modern_grocery/services/language_service.dart';
 import 'package:modern_grocery/ui/location/manual_location.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:provider/provider.dart';
 
 class LocationPage extends StatefulWidget {
@@ -145,8 +146,10 @@ class _LocationPageState extends State<LocationPage> {
             child: Center(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                child: ResponsiveBody(
+                  maxWidth: 520,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     SizedBox(
                       width: 240.w,
@@ -247,6 +250,7 @@ class _LocationPageState extends State<LocationPage> {
                       ),
                     ),
                   ],
+                  ),
                 ),
               ),
             ),

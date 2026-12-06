@@ -9,6 +9,7 @@ import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:syncfusion_flutter_xlsio/xlsio.dart' as xlsio;
+import '../../widgets/responsive.dart';
 
 import '../../bloc/Orders/Get_All_Order/get_all_orders_bloc.dart';
 import '../../repositery/api/User/getAllUsers_api.dart';
@@ -955,7 +956,9 @@ class _AdminCustomersPageState extends State<AdminCustomersPage> {
     return Scaffold(
       backgroundColor: const Color(0XFF0A0909),
       body: SafeArea(
-        child: BlocBuilder<GetAllOrdersBloc, GetAllOrdersState>(
+        child: ResponsiveBody(
+          maxWidth: 1000,
+          child: BlocBuilder<GetAllOrdersBloc, GetAllOrdersState>(
           builder: (context, state) {
             final orders = (state is GetAllOrdersLoaded)
                 ? (state.getAllOrdersModel.orders ?? [])
@@ -1039,6 +1042,7 @@ class _AdminCustomersPageState extends State<AdminCustomersPage> {
               ),
             );
           },
+        ),
         ),
       ),
     );

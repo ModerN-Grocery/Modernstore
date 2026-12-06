@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:modern_grocery/services/language_service.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:provider/provider.dart';
 
 class AboutUsPage extends StatelessWidget {
@@ -32,7 +33,9 @@ class AboutUsPage extends StatelessWidget {
           ),
           body: SingleChildScrollView(
             padding: EdgeInsets.all(20.w),
-            child: Column(
+            child: ResponsiveBody(
+              maxWidth: 720,
+              child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Center(
@@ -172,6 +175,7 @@ class AboutUsPage extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
             ),
           ),
         );

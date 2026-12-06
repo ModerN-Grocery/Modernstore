@@ -12,6 +12,7 @@ import 'package:modern_grocery/services/language_service.dart'; // Add this impo
 import 'package:modern_grocery/ui/products/product_details.dart';
 import 'package:modern_grocery/widgets/app_color.dart';
 import 'package:modern_grocery/widgets/fontstyle.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../bloc/cart_/addCart_bloc/add_cart_bloc.dart';
@@ -80,33 +81,36 @@ class _Product_listState extends State<Product_list> {
           )
         ],
       ),
-      body: Padding(
-        padding: EdgeInsets.all(10.w),
-        child: Column(
-          children: [
-            _buildSearchBar(),
-            SizedBox(height: 10.h),
-            Expanded(
-              child: BlocListener<AddCartBloc, AddCartState>(
-                listener: (context, state) {
-                  if (state is AddCartLoading) {}
-                  if (state is AddCartLoaded) {
-                    Utils.showToast(
-                      languageService.getString('item_added_to_cart'),
-                    );
-                  } else if (state is AddCartError) {
-                    Utils.showToast(
-                      'Add to cart failed: ${state.message}',
-                    );
-                  }
-                  // TODO: implement listener
-                },
-                child: widget.CategoryId == 'offer'
-                    ? _buildOfferProductsGrid()
-                    : _buildCategoryProductsGrid(),
+      body: ResponsiveBody(
+        maxWidth: 1120,
+        child: Padding(
+          padding: EdgeInsets.all(10.w),
+          child: Column(
+            children: [
+              _buildSearchBar(),
+              SizedBox(height: 10.h),
+              Expanded(
+                child: BlocListener<AddCartBloc, AddCartState>(
+                  listener: (context, state) {
+                    if (state is AddCartLoading) {}
+                    if (state is AddCartLoaded) {
+                      Utils.showToast(
+                        languageService.getString('item_added_to_cart'),
+                      );
+                    } else if (state is AddCartError) {
+                      Utils.showToast(
+                        'Add to cart failed: ${state.message}',
+                      );
+                    }
+                    // TODO: implement listener
+                  },
+                  child: widget.CategoryId == 'offer'
+                      ? _buildOfferProductsGrid()
+                      : _buildCategoryProductsGrid(),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -232,10 +236,10 @@ class _Product_listState extends State<Product_list> {
   Widget _buildProductGridView(List<dynamic> products) {
     return GridView.builder(
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        childAspectRatio: 0.75,
-        crossAxisSpacing: 10.w,
-        mainAxisSpacing: 10.h,
+        crossAxisCount: Responsive.gridColumns(context),
+        mainAxisExtent: Responsive.productMainAxisExtent(context),
+        crossAxisSpacing: 12.w,
+        mainAxisSpacing: 12.h,
       ),
       itemCount: products.length,
       itemBuilder: (context, index) {
@@ -252,10 +256,10 @@ class _Product_listState extends State<Product_list> {
   Widget _buildShimmerGrid() {
     return GridView.builder(
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        childAspectRatio: 0.7,
-        crossAxisSpacing: 10.w,
-        mainAxisSpacing: 10.h,
+        crossAxisCount: Responsive.gridColumns(context),
+        mainAxisExtent: Responsive.productMainAxisExtent(context),
+        crossAxisSpacing: 12.w,
+        mainAxisSpacing: 12.h,
       ),
       itemCount: 8,
       itemBuilder: (context, index) => Shimmer.fromColors(
@@ -343,29 +347,31 @@ class _FruitCardState extends State<FruitCard>
           children: [
 
             /// IMAGE
-          ClipRRect(
-  borderRadius: BorderRadius.circular(10.r),
-  child: Container(
-    height: 120.h,
-    width: double.infinity,
-    color: const Color(0xFFCCC9BC),
-    child: CachedNetworkImage(
-      imageUrl: (widget.product['images'] as List?)?.isNotEmpty == true
-          ? widget.product['images'][0]
-          : '',
-      fit: BoxFit.cover,
-      memCacheWidth: 350,
-      memCacheHeight: 350,
-      placeholder: (_, __) => Shimmer.fromColors(
-        baseColor: Colors.grey[400]!,
-        highlightColor: Colors.grey[300]!,
-        child: Container(color: Colors.white),
-      ),
-      errorWidget: (_, __, ___) =>
-          Image.asset('assets/placeholder.png', fit: BoxFit.cover),
-    ),
-  ),
-),
+            Expanded(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10.r),
+                child: Container(
+                  width: double.infinity,
+                  color: const Color(0xFFCCC9BC),
+                  child: CachedNetworkImage(
+                    imageUrl:
+                        (widget.product['images'] as List?)?.isNotEmpty == true
+                            ? widget.product['images'][0]
+                            : '',
+                    fit: BoxFit.cover,
+                    memCacheWidth: 350,
+                    memCacheHeight: 350,
+                    placeholder: (_, __) => Shimmer.fromColors(
+                      baseColor: Colors.grey[400]!,
+                      highlightColor: Colors.grey[300]!,
+                      child: Container(color: Colors.white),
+                    ),
+                    errorWidget: (_, __, ___) =>
+                        Image.asset('assets/placeholder.png', fit: BoxFit.cover),
+                  ),
+                ),
+              ),
+            ),
             SizedBox(height: 8.h),
 
             /// NAME + CART

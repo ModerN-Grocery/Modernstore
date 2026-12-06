@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:modern_grocery/services/language_service.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:provider/provider.dart';
 
 import '../../bloc/delivery_/userdelivery addrees/userdeliveryaddress_bloc.dart';
@@ -38,7 +39,9 @@ class _MyAddressPageState extends State<MyAddressPage> {
               ),
               centerTitle: true,
             ),
-            body: Padding(
+            body: ResponsiveBody(
+              maxWidth: 680,
+              child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
               child: Column(
                 children: [
@@ -113,6 +116,7 @@ class _MyAddressPageState extends State<MyAddressPage> {
                     ),
                   ),
                 ],
+              ),
               ),
             ),
           );

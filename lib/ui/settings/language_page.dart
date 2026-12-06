@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:modern_grocery/services/language_service.dart';
 import 'package:modern_grocery/localization/app_localizations.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import '../../widgets/utils.dart';
 
 class LanguagePage extends StatefulWidget {
@@ -54,9 +55,11 @@ class _LanguagePageState extends State<LanguagePage> {
             ),
             centerTitle: true,
           ),
-          body: Padding(
-            padding: EdgeInsets.all(20.w),
-            child: Column(
+          body: ResponsiveBody(
+            maxWidth: 680,
+            child: Padding(
+              padding: EdgeInsets.all(20.w),
+              child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
@@ -125,6 +128,7 @@ class _LanguagePageState extends State<LanguagePage> {
                   ),
                 ),
               ],
+            ),
             ),
           ),
         );

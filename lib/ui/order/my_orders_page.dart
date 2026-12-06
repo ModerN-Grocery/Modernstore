@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:modern_grocery/services/language_service.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -69,13 +70,16 @@ class _MyOrdersPageState extends State<MyOrdersPage>
               ],
             ),
           ),
-          body: TabBarView(
+          body: ResponsiveBody(
+            maxWidth: 820,
+            child: TabBarView(
             controller: _tabController,
             children: [
               _buildOrderList("All"),
               _buildOrderList("Delivered"),
               _buildOrderList("Cancelled"),
             ],
+            ),
           ),
         );
       },

@@ -14,6 +14,7 @@ import 'package:modern_grocery/bloc/Product_/get_all_product/get_all_product_blo
 import 'package:modern_grocery/repositery/model/product/getAllProduct.dart';
 import 'package:badges/badges.dart' as badges;
 
+import '../../widgets/responsive.dart';
 import '../../widgets/utils.dart';
 import '../../services/product_excel_export_service.dart';
 
@@ -1155,7 +1156,9 @@ class _AdminProductState extends State<AdminProduct> {
       child: Scaffold(
         backgroundColor: _AppConstants.backgroundColor,
         body: SafeArea(
-          child: Padding(
+          child: ResponsiveBody(
+            maxWidth: 1120,
+            child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1247,6 +1250,7 @@ class _AdminProductState extends State<AdminProduct> {
                 SizedBox(height: 16.h),
                 Expanded(child: _buildCategorizedProductList()),
               ],
+            ),
             ),
           ),
         ),
@@ -1402,11 +1406,10 @@ class _AdminProductState extends State<AdminProduct> {
                           itemCount: categoryProducts.length,
                           gridDelegate:
                               SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount:
-                                MediaQuery.of(context).size.width > 600 ? 3 : 2,
+                            crossAxisCount: Responsive.gridColumns(context),
                             crossAxisSpacing: 12.w,
                             mainAxisSpacing: 12.h,
-                            childAspectRatio: 0.65,
+                            mainAxisExtent: 295,
                           ),
                           itemBuilder: (context, i) {
                             final product = categoryProducts[i];

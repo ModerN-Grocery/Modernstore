@@ -8,6 +8,7 @@ import 'package:modern_grocery/services/language_service.dart';
 import 'package:modern_grocery/ui/products/Product_list.dart';
 import 'package:modern_grocery/widgets/app_color.dart';
 import 'package:modern_grocery/widgets/fontstyle.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -46,13 +47,21 @@ class _AllCategoriesPageState extends State<AllCategoriesPage> {
         ),
         leading: BackButton(color: appColor.primaryText),
       ),
-      body: BlocBuilder<GetAllCategoriesBloc, GetAllCategoriesState>(
+      body: ResponsiveBody(
+        maxWidth: 1000,
+        child: BlocBuilder<GetAllCategoriesBloc, GetAllCategoriesState>(
         builder: (context, state) {
+          final int columns = Responsive.gridColumns(
+            context,
+            phone: 3,
+            tabletPortrait: 4,
+            tabletLandscape: 6,
+          );
           if (state is GetAllCategoriesLoading) {
             return GridView.builder(
               padding: EdgeInsets.all(16.w),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 3,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: columns,
                 crossAxisSpacing: 16,
                 mainAxisSpacing: 16,
                 childAspectRatio: 0.8,
@@ -86,8 +95,8 @@ class _AllCategoriesPageState extends State<AllCategoriesPage> {
             return GridView.builder(
               padding: EdgeInsets.all(16.w),
               itemCount: categories.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 3,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: columns,
                 crossAxisSpacing: 16,
                 mainAxisSpacing: 16,
                 childAspectRatio: 0.8,
@@ -174,6 +183,7 @@ class _AllCategoriesPageState extends State<AllCategoriesPage> {
 
           return const SizedBox.shrink();
         },
+        ),
       ),
     );
   }

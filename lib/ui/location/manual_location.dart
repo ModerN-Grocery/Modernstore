@@ -8,6 +8,7 @@ import 'package:modern_grocery/bloc/delivery_/addDeliveryAddress/add_delivery_ad
 import 'package:modern_grocery/services/language_service.dart';
 import 'package:modern_grocery/ui/bottom_navigationbar.dart';
 import 'package:modern_grocery/ui/location/your_location.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:provider/provider.dart';
 import '../../widgets/utils.dart';
 
@@ -132,28 +133,32 @@ class _ManualLocationState extends State<ManualLocation> {
           child: Scaffold(
             backgroundColor: const Color(0xFF0A0909),
             body: SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: ListView(
-                  children: [
-                    SizedBox(height: 150.h),
-                    Text(
-                      languageService.getString('select_delivery_address'),
-                      style: GoogleFonts.poppins(
-                        color: const Color(0xFFFCF8E8),
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.w400,
+              child: ResponsiveBody(
+                maxWidth: 560,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: ListView(
+                    children: [
+                      SizedBox(height: 36.h),
+                      Text(
+                        languageService.getString('select_delivery_address'),
+                        style: GoogleFonts.poppins(
+                          color: const Color(0xFFFCF8E8),
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.w400,
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 23.h),
-                    _buildSearchBox(languageService),
-                    SizedBox(height: 46.h),
-                    _buildAddressRadioSelection(languageService),
-                    SizedBox(height: 46.h),
-                    _buildAddNewAddress(languageService),
-                    SizedBox(height: 200.h),
-                    _buildConfirmButton(languageService),
-                  ],
+                      SizedBox(height: 23.h),
+                      _buildSearchBox(languageService),
+                      SizedBox(height: 36.h),
+                      _buildAddressRadioSelection(languageService),
+                      SizedBox(height: 36.h),
+                      _buildAddNewAddress(languageService),
+                      SizedBox(height: 48.h),
+                      _buildConfirmButton(languageService),
+                      SizedBox(height: 24.h),
+                    ],
+                  ),
                 ),
               ),
             ),

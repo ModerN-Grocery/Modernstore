@@ -14,6 +14,7 @@ import 'package:modern_grocery/ui/settings/help_desk_page.dart';
 import 'package:modern_grocery/ui/settings/language_page.dart';
 import 'package:modern_grocery/ui/settings/privacy_policy_page.dart';
 import 'package:modern_grocery/ui/settings/terms_conditions_page.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -200,7 +201,9 @@ class _ProfilePageState extends State<ProfilePage>
           ),
           body: SingleChildScrollView(
             padding: EdgeInsets.symmetric(horizontal: 20.w),
-            child: Column(
+            child: ResponsiveBody(
+              maxWidth: 680,
+              child: Column(
               children: [
                 SizedBox(height: 24.h),
 
@@ -402,6 +405,7 @@ class _ProfilePageState extends State<ProfilePage>
                   }),
                 ]),
               ],
+            ),
             ),
           ),
         );

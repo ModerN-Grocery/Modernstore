@@ -8,6 +8,7 @@ import 'package:modern_grocery/bloc/cart_/GetAllUserCart/get_all_user_cart_bloc.
 import 'package:modern_grocery/services/language_service.dart';
 import 'package:modern_grocery/ui/bottom_navigationbar.dart';
 import 'package:modern_grocery/ui/delivery/delivery_address.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -76,7 +77,9 @@ class _CartPageState extends State<CartPage>
             ],
           ),
           backgroundColor: const Color(0XFF0A0909),
-          body: MultiBlocListener(
+          body: ResponsiveBody(
+            maxWidth: 860,
+            child: MultiBlocListener(
             listeners: [
               BlocListener<UpdateCartBloc, UpdateCartState>(
                 listener: (context, state) {
@@ -222,6 +225,7 @@ class _CartPageState extends State<CartPage>
                 }
                 return const SizedBox();
               },
+            ),
             ),
           ),
         );

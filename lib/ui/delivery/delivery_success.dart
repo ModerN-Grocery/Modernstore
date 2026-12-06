@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:modern_grocery/services/language_service.dart';
 import 'package:modern_grocery/widgets/app_color.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:provider/provider.dart';
 
 import '../bottom_navigationbar.dart';
@@ -77,17 +78,18 @@ void initState() {
       builder: (context, languageService, child) {
         return Scaffold(
           backgroundColor: const Color(0XFF0A0909),
-          body: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SizedBox(
-                  height: 200.h,
-                ),
-                SizedBox(
-                  height: 120.h,
-                  width: double.infinity,
-                  child: AnimatedBuilder(
+          body: SafeArea(
+            child: ResponsiveBody(
+              maxWidth: 680,
+              alignment: Alignment.center,
+              child: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      height: 120.h,
+                      width: double.infinity,
+                      child: AnimatedBuilder(
                     animation: _animation,
                     builder: (context, child) {
                       return Stack(
@@ -129,6 +131,8 @@ void initState() {
                   ),
                 ),
               ],
+            ),
+              ),
             ),
           ),
         );

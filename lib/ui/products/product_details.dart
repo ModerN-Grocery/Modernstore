@@ -13,6 +13,7 @@ import 'package:modern_grocery/services/language_service.dart';
 import 'package:modern_grocery/ui/bottom_navigationbar.dart';
 import 'package:modern_grocery/ui/cart_/success_cart.dart';
 import 'package:modern_grocery/widgets/app_color.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../bloc/wishList/remove towish/removetowishlist_bloc.dart';
@@ -205,252 +206,431 @@ class _ProductDetailsState extends State<ProductDetails> {
                                     icon: Icon(Icons.shopping_cart_outlined))),
                           ],
                         ),
-                        body: SingleChildScrollView(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              // 🔥 HEADER IMAGE WITH DOT INDICATOR
-                              _ProductImageSlider(
-                                  images: product.data!.images ?? []),
-
-                              // --- Product info ---
-                              Padding(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 16.w,
-                                  vertical: 16.h,
+                        body: Responsive.isWide(context)
+                            ? SafeArea(
+                                child: SingleChildScrollView(
+                                  child: ResponsiveBody(
+                                    maxWidth: 1080,
+                                    child: Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 24, vertical: 16),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Expanded(
+                                                flex: 5,
+                                                child: ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(20),
+                                                  child: _ProductImageSlider(
+                                                      images:
+                                                          product.data!.images ??
+                                                              []),
+                                                ),
+                                              ),
+                                              const SizedBox(width: 28),
+                                              Expanded(
+                                                flex: 6,
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    Row(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
+                                                      children: [
+                                                        Expanded(
+                                                          child: Text(
+                                                            product.data!.name!,
+                                                            maxLines: 2,
+                                                            overflow: TextOverflow
+                                                                .ellipsis,
+                                                            style: GoogleFonts
+                                                                .poppins(
+                                                              color: const Color(
+                                                                  0xF2FCF8E8),
+                                                              fontSize: 28.sp,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w500,
+                                                            ),
+                                                          ),
+                                                        ),
+                                                        BlocSelector<
+                                                            GetbyidBloc,
+                                                            GetbyidState,
+                                                            bool>(
+                                                          selector: (state) => state
+                                                                  is GetbyidLoaded
+                                                              ? state
+                                                                      .getByIdProduct
+                                                                      .data
+                                                                      ?.inWishlist ??
+                                                                  false
+                                                              : false,
+                                                          builder:
+                                                              (context, isFav) {
+                                                            return IconButton(
+                                                              icon: Icon(
+                                                                isFav
+                                                                    ? Icons
+                                                                        .favorite
+                                                                    : Icons
+                                                                        .favorite_outline,
+                                                                color: isFav
+                                                                    ? Colors.red
+                                                                    : appColor
+                                                                        .loadingColor,
+                                                                size: 24.sp,
+                                                              ),
+                                                              onPressed: () {
+                                                                isFav
+                                                                    ? context
+                                                                        .read<
+                                                                            RemovetowishlistBloc>()
+                                                                        .add(fetchRemovetowishlistEvent(
+                                                                            widget
+                                                                                .productId))
+                                                                    : context
+                                                                        .read<
+                                                                            AddToWishlistBloc>()
+                                                                        .add(fetchAddToWishlistEvent(
+                                                                            widget
+                                                                                .productId));
+                                                              },
+                                                            );
+                                                          },
+                                                        ),
+                                                      ],
+                                                    ),
+                                                    SizedBox(height: 12.h),
+                                                    Row(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
+                                                      children: [
+                                                        Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: [
+                                                            Text(
+                                                              '₹${discountedPrice.toStringAsFixed(2)}/${product.data!.unit?.toLowerCase()}',
+                                                              style: GoogleFonts
+                                                                  .poppins(
+                                                                color: Colors
+                                                                    .white,
+                                                                fontSize: 18.sp,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                              ),
+                                                            ),
+                                                            if (hasDiscount)
+                                                              Row(
+                                                                children: [
+                                                                  Text(
+                                                                    '₹${basePrice.toStringAsFixed(2)}',
+                                                                    style: GoogleFonts.poppins(
+                                                                        color: Colors
+                                                                            .grey,
+                                                                        fontSize:
+                                                                            14.sp,
+                                                                        decoration:
+                                                                            TextDecoration.lineThrough,
+                                                                        decorationColor:
+                                                                            Colors.grey),
+                                                                  ),
+                                                                  SizedBox(
+                                                                      width:
+                                                                          8.w),
+                                                                  Text(
+                                                                    '${product.data!.discountPercentage} % OFF',
+                                                                    style: GoogleFonts
+                                                                        .poppins(
+                                                                      color: Colors
+                                                                          .green,
+                                                                      fontSize:
+                                                                          14.sp,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w600,
+                                                                    ),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                          ],
+                                                        ),
+                                                        if (hasSelectableQuantities)
+                                                          _buildQuantityDropdown(
+                                                              selectableQuantities!,
+                                                              product
+                                                                  .data!.unit)
+                                                        else
+                                                          _QuantitySelector(
+                                                              quantityNotifier:
+                                                                  _quantityNotifier),
+                                                      ],
+                                                    ),
+                                                    SizedBox(height: 24.h),
+                                                    Text(
+                                                      AppLocalizations
+                                                          .getString(
+                                                        'product_detail',
+                                                        lang,
+                                                      ),
+                                                      style:
+                                                          GoogleFonts.poppins(
+                                                        color: Colors.white,
+                                                        fontSize: 20.sp,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
+                                                    ),
+                                                    SizedBox(height: 12.h),
+                                                    Text(
+                                                      '${AppLocalizations.getString('category', lang)} - ${product.data!.category!.name}',
+                                                      style:
+                                                          GoogleFonts.poppins(
+                                                        color: Colors.white,
+                                                        fontSize: 16.sp,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
+                                                    ),
+                                                    SizedBox(height: 12.h),
+                                                    ExpandableText(
+                                                      text: product
+                                                          .data!.description!,
+                                                      maxLines: 10,
+                                                      style:
+                                                          GoogleFonts.poppins(
+                                                        color: Colors.white,
+                                                        fontSize: 16.sp,
+                                                        height: 1.5,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          SizedBox(height: 36.h),
+                                          _buildBestDealsSection(
+                                              languageService),
+                                          SizedBox(height: 20.h),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
                                 ),
+                              )
+                            : SingleChildScrollView(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    // Title + fav
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Expanded(
-                                          child: Text(
-                                            product.data!.name!,
-                                            maxLines: 2,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: GoogleFonts.poppins(
-                                              color: const Color(0xF2FCF8E8),
-                                              fontSize: 28.sp,
-                                              fontWeight: FontWeight.w500,
-                                            ),
-                                          ),
-                                        ),
-                                        BlocSelector<GetbyidBloc, GetbyidState,
-                                            bool>(
-                                          selector: (state) =>
-                                              state is GetbyidLoaded
-                                                  ? state.getByIdProduct.data
-                                                          ?.inWishlist ??
-                                                      false
-                                                  : false,
-                                          builder: (context, isFav) {
-                                            return IconButton(
-                                              icon: Icon(
-                                                isFav
-                                                    ? Icons.favorite
-                                                    : Icons.favorite_outline,
-                                                color: isFav
-                                                    ? Colors.red
-                                                    : appColor.loadingColor,
-                                                size: 24.sp,
-                                              ),
-                                              onPressed: () {
-                                                isFav
-                                                    ? context
-                                                        .read<
-                                                            RemovetowishlistBloc>()
-                                                        .add(
-                                                            fetchRemovetowishlistEvent(
-                                                                widget
-                                                                    .productId))
-                                                    : context
-                                                        .read<
-                                                            AddToWishlistBloc>()
-                                                        .add(fetchAddToWishlistEvent(
-                                                            widget.productId));
-                                              },
-                                            );
-                                          },
-                                        ),
-                                      ],
-                                    ),
-                                    SizedBox(height: 12.h),
+                                    // 🔥 HEADER IMAGE WITH DOT INDICATOR
+                                    _ProductImageSlider(
+                                        images: product.data!.images ?? []),
 
-                                    // Price & Quantity
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            // 💛 Discounted (or normal) price
-                                            Text(
-                                              '₹${discountedPrice.toStringAsFixed(2)}/${product.data!.unit?.toLowerCase()}',
-                                              style: GoogleFonts.poppins(
-                                                color: Colors.white,
-                                                fontSize: 18.sp,
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                            ),
-                                            // 🩶 Show MRP only if discount exists
-                                            if (hasDiscount)
-                                              Row(
-                                                children: [
-                                                  Text(
-                                                    '₹${basePrice.toStringAsFixed(2)}',
-                                                    style: GoogleFonts.poppins(
-                                                        color: Colors.grey,
-                                                        fontSize: 14.sp,
-                                                        decoration:
-                                                            TextDecoration
-                                                                .lineThrough,
-                                                        decorationColor:
-                                                            Colors.grey),
+                                    // --- Product info ---
+                                    Padding(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 16.w,
+                                        vertical: 16.h,
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          // Title + fav
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Expanded(
+                                                child: Text(
+                                                  product.data!.name!,
+                                                  maxLines: 2,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  style: GoogleFonts.poppins(
+                                                    color:
+                                                        const Color(0xF2FCF8E8),
+                                                    fontSize: 28.sp,
+                                                    fontWeight: FontWeight.w500,
                                                   ),
-                                                  SizedBox(width: 8.w),
+                                                ),
+                                              ),
+                                              BlocSelector<GetbyidBloc,
+                                                  GetbyidState, bool>(
+                                                selector: (state) => state
+                                                        is GetbyidLoaded
+                                                    ? state.getByIdProduct.data
+                                                            ?.inWishlist ??
+                                                        false
+                                                    : false,
+                                                builder: (context, isFav) {
+                                                  return IconButton(
+                                                    icon: Icon(
+                                                      isFav
+                                                          ? Icons.favorite
+                                                          : Icons
+                                                              .favorite_outline,
+                                                      color: isFav
+                                                          ? Colors.red
+                                                          : appColor
+                                                              .loadingColor,
+                                                      size: 24.sp,
+                                                    ),
+                                                    onPressed: () {
+                                                      isFav
+                                                          ? context
+                                                              .read<
+                                                                  RemovetowishlistBloc>()
+                                                              .add(
+                                                                  fetchRemovetowishlistEvent(
+                                                                      widget
+                                                                          .productId))
+                                                          : context
+                                                              .read<
+                                                                  AddToWishlistBloc>()
+                                                              .add(
+                                                                  fetchAddToWishlistEvent(
+                                                                      widget
+                                                                          .productId));
+                                                    },
+                                                  );
+                                                },
+                                              ),
+                                            ],
+                                          ),
+                                          SizedBox(height: 12.h),
+
+                                          // Price & Quantity
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  // 💛 Discounted (or normal) price
                                                   Text(
-                                                    '${product.data!.discountPercentage} % OFF',
+                                                    '₹${discountedPrice.toStringAsFixed(2)}/${product.data!.unit?.toLowerCase()}',
                                                     style: GoogleFonts.poppins(
-                                                      color: Colors.green,
-                                                      fontSize: 14.sp,
+                                                      color: Colors.white,
+                                                      fontSize: 18.sp,
                                                       fontWeight:
                                                           FontWeight.w600,
                                                     ),
                                                   ),
+                                                  // 🩶 Show MRP only if discount exists
+                                                  if (hasDiscount)
+                                                    Row(
+                                                      children: [
+                                                        Text(
+                                                          '₹${basePrice.toStringAsFixed(2)}',
+                                                          style: GoogleFonts.poppins(
+                                                              color:
+                                                                  Colors.grey,
+                                                              fontSize: 14.sp,
+                                                              decoration:
+                                                                  TextDecoration
+                                                                      .lineThrough,
+                                                              decorationColor:
+                                                                  Colors.grey),
+                                                        ),
+                                                        SizedBox(width: 8.w),
+                                                        Text(
+                                                          '${product.data!.discountPercentage} % OFF',
+                                                          style: GoogleFonts
+                                                              .poppins(
+                                                            color: Colors.green,
+                                                            fontSize: 14.sp,
+                                                            fontWeight:
+                                                                FontWeight.w600,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
                                                 ],
                                               ),
-                                          ],
-                                        ),
-                                        if (hasSelectableQuantities)
-                                          _buildQuantityDropdown(
-                                              selectableQuantities!,
-                                              product.data!.unit)
-                                        else
-                                          _QuantitySelector(
-                                              quantityNotifier:
-                                                  _quantityNotifier),
-                                      ],
-                                    ),
-                                    SizedBox(height: 24.h),
+                                              if (hasSelectableQuantities)
+                                                _buildQuantityDropdown(
+                                                    selectableQuantities!,
+                                                    product.data!.unit)
+                                              else
+                                                _QuantitySelector(
+                                                    quantityNotifier:
+                                                        _quantityNotifier),
+                                            ],
+                                          ),
+                                          SizedBox(height: 24.h),
 
-                                    // Details
-                                    Text(
-                                      AppLocalizations.getString(
-                                        'product_detail',
-                                        lang,
-                                      ),
-                                      style: GoogleFonts.poppins(
-                                        color: Colors.white,
-                                        fontSize: 20.sp,
-                                        fontWeight: FontWeight.w600,
+                                          // Details
+                                          Text(
+                                            AppLocalizations.getString(
+                                              'product_detail',
+                                              lang,
+                                            ),
+                                            style: GoogleFonts.poppins(
+                                              color: Colors.white,
+                                              fontSize: 20.sp,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                          SizedBox(height: 16.h),
+                                          Text(
+                                            '${AppLocalizations.getString('category', lang)} - ${product.data!.category!.name}',
+                                            style: GoogleFonts.poppins(
+                                              color: Colors.white,
+                                              fontSize: 16.sp,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                          SizedBox(height: 12.h),
+                                          ExpandableText(
+                                            text: product.data!.description!,
+                                            maxLines: 10,
+                                            style: GoogleFonts.poppins(
+                                              color: Colors.white,
+                                              fontSize: 16.sp,
+                                              height: 1.5,
+                                            ),
+                                          ),
+                                          SizedBox(height: 40.h),
+                                        ],
                                       ),
                                     ),
-                                    SizedBox(height: 16.h),
-                                    Text(
-                                      '${AppLocalizations.getString('category', lang)} - ${product.data!.category!.name}',
-                                      style: GoogleFonts.poppins(
-                                        color: Colors.white,
-                                        fontSize: 16.sp,
-                                        fontWeight: FontWeight.w600,
-                                      ),
+                                    Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 16.w),
+                                      child: _buildBestDealsSection(
+                                          languageService),
                                     ),
-                                    SizedBox(height: 12.h),
-                                    ExpandableText(
-                                      text: product.data!.description!,
-                                      maxLines: 10,
-                                      style: GoogleFonts.poppins(
-                                        color: Colors.white,
-                                        fontSize: 16.sp,
-                                        height: 1.5,
-                                      ),
-                                    ),
-                                    SizedBox(height: 24.h),
-
-                                    // // Review
-                                    // Row(
-                                    //   mainAxisAlignment:
-                                    //       MainAxisAlignment.spaceBetween,
-                                    //   children: [
-                                    //     Text(
-                                    //       AppLocalizations.getString(
-                                    //         'review ',
-                                    //         lang,
-                                    //       ),
-                                    //       style: GoogleFonts.poppins(
-                                    //         color: Colors.white,
-                                    //         fontSize: 18.sp,
-                                    //         fontWeight: FontWeight.w500,
-                                    //       ),
-                                    //     ),
-                                    //     Row(
-                                    //       children: [
-                                    //         RatingBar.builder(
-                                    //           itemSize: 20.sp,
-                                    //           unratedColor: Colors.white24,
-                                    //           initialRating: _rating,
-                                    //           minRating: 1,
-                                    //           direction: Axis.horizontal,
-
-                                    //           allowHalfRating: true,
-                                    //           itemCount: 5,
-                                    //           itemBuilder: (context, _) =>
-                                    //               const Icon(
-                                    //             Icons.star,
-                                    //             color: Color(0xffFFD500),
-                                    //           ),
-                                    //           onRatingUpdate: (rating) {
-                                    //             setState(() => _rating = rating);
-                                    //             ScaffoldMessenger.of(context)
-                                    //                 .showSnackBar(
-                                    //               SnackBar(
-                                    //                 content: Text(
-                                    //                   AppLocalizations.getString(
-                                    //                     'rating_updated',
-                                    //                     lang,
-                                    //                   ),
-                                    //                 ),
-                                    //                 duration:
-                                    //                     const Duration(seconds: 1),
-                                    //               ),
-                                    //             );
-                                    //           },
-                                    //         ),
-                                    //         // SizedBox(width: 8.w),
-                                    //         // Text('${product} (126 reviews)',
-                                    //         //     style: GoogleFonts.poppins(
-                                    //         //       color: Colors.white,
-                                    //         //       fontSize: 14.sp,
-                                    //         //       fontWeight: FontWeight.w600,
-                                    //         //     ))
-                                    //       ],
-                                    //     ),
-                                    //   ],
-                                    // ),
-                                    SizedBox(height: 40.h),
+                                    SizedBox(height: 20.h),
                                   ],
                                 ),
                               ),
-                              Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                                child: _buildBestDealsSection(languageService),
-                              ),
-                              SizedBox(height: 20.h),
-                            ],
-                          ),
-                        ),
                         bottomNavigationBar: Container(
                             height: 72.h,
                             color: Colors.black, // To match the theme
-                            child: _AddToCartButton(
-                              isOutOfStock: isOutOfStock,
-                              productId: widget.productId,
-                              quantityNotifier: _quantityNotifier,
+                            child: ResponsiveBody(
+                              maxWidth: 600,
+                              alignment: Alignment.center,
+                              child: _AddToCartButton(
+                                isOutOfStock: isOutOfStock,
+                                productId: widget.productId,
+                                quantityNotifier: _quantityNotifier,
+                              ),
                             ))));
               }
 

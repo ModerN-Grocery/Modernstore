@@ -16,6 +16,7 @@ import 'package:modern_grocery/ui/products/Product_list.dart';
 import 'package:modern_grocery/ui/products/product_details.dart';
 import 'package:modern_grocery/widgets/app_color.dart';
 import 'package:modern_grocery/widgets/fontstyle.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shimmer/shimmer.dart';
@@ -89,7 +90,9 @@ class _HomePageState extends State<HomePage>
               child: SingleChildScrollView(
                 physics:
                     const AlwaysScrollableScrollPhysics(), // Ensure scroll physics for RefreshIndicator
-                child: Column(
+                child: ResponsiveBody(
+                  maxWidth: 1120,
+                  child: Column(
                   children: [
                     SizedBox(height: 16.h),
                     // Location and Search Bar
@@ -312,9 +315,16 @@ class _HomePageState extends State<HomePage>
                                         );
                                       }).toList(),
                                       options: CarouselOptions(
-                                        height: 222.h,
+                                        height: Responsive.isTablet(context)
+                                            ? 250
+                                            : 222.h,
                                         aspectRatio: 16 / 9,
-                                        viewportFraction: 0.98,
+                                        viewportFraction:
+                                            Responsive.isWide(context)
+                                                ? 0.58
+                                                : (Responsive.isTablet(context)
+                                                    ? 0.72
+                                                    : 0.98),
                                         initialPage: 0,
                                         enableInfiniteScroll:
                                             bannerImages.length > 1,
@@ -579,10 +589,11 @@ class _HomePageState extends State<HomePage>
                             itemCount: bestDeals.data?.length ?? 0,
                             gridDelegate:
                                 SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 2, // number of columns
+                              crossAxisCount: Responsive.gridColumns(context),
                               crossAxisSpacing: 12.w,
                               mainAxisSpacing: 12.h,
-                              childAspectRatio: 0.68, // adjust for card height
+                              mainAxisExtent:
+                                  Responsive.productMainAxisExtent(context),
                             ),
                             itemBuilder: (context, index) {
                               final product = bestDeals.data![index];
@@ -832,6 +843,7 @@ class _HomePageState extends State<HomePage>
                     // },
                     // ),
                   ],
+                ),
                 ),
               ),
             ),

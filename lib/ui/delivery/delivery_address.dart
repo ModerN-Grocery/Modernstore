@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:modern_grocery/bloc/delivery_/addDeliveryAddress/add_delivery_address_bloc.dart';
 import 'package:modern_grocery/services/language_service.dart';
 import 'package:modern_grocery/ui/delivery/delivery_success.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:provider/provider.dart';
 
 import '../../bloc/Orders/Create_Order/create_order_bloc.dart';
@@ -156,7 +157,9 @@ class _DeliveryAddressState extends State<DeliveryAddress> {
               centerTitle: true,
             ),
             body: SingleChildScrollView(
-              child: Padding(
+              child: ResponsiveBody(
+                maxWidth: 760,
+                child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -480,6 +483,7 @@ class _DeliveryAddressState extends State<DeliveryAddress> {
                             ),
                     ),
                   ),
+                ),
                 ),
               ),
             ),

@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:modern_grocery/services/language_service.dart';
 import 'package:modern_grocery/services/support_config_service.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import '../../widgets/utils.dart';
 
 class HelpDeskPage extends StatefulWidget {
@@ -166,7 +167,9 @@ class _HelpDeskPageState extends State<HelpDeskPage> {
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(20.w),
-        child: Column(
+        child: ResponsiveBody(
+          maxWidth: 720,
+          child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Contact Methods
@@ -325,6 +328,7 @@ class _HelpDeskPageState extends State<HelpDeskPage> {
               ),
             ]),
           ],
+        ),
         ),
       ),
     );

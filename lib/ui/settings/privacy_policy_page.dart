@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:modern_grocery/services/language_service.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:provider/provider.dart';
 
 class PrivacyPolicyPage extends StatelessWidget {
@@ -32,7 +33,9 @@ class PrivacyPolicyPage extends StatelessWidget {
           ),
           body: SingleChildScrollView(
             padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 15.h),
-            child: Column(
+            child: ResponsiveBody(
+              maxWidth: 760,
+              child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Center(
@@ -167,6 +170,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                 ),
                 SizedBox(height: 30.h),
               ],
+            ),
             ),
           ),
         );

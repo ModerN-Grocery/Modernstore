@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../widgets/responsive.dart';
 import '../../widgets/utils.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:modern_grocery/repositery/model/Orders/getAllOrders_model.dart';
@@ -55,7 +56,9 @@ class _AdminOrderDetailsPageState extends State<AdminOrderDetailsPage> {
           ),
           body: SingleChildScrollView(
             padding: EdgeInsets.all(16.w),
-            child: Column(
+            child: ResponsiveBody(
+              maxWidth: 820,
+              child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Header Section (ID, Date, Status)
@@ -215,6 +218,7 @@ class _AdminOrderDetailsPageState extends State<AdminOrderDetailsPage> {
                 ),
                 SizedBox(height: 30.h),
               ],
+            ),
             ),
           ),
         ),

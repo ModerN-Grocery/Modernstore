@@ -11,6 +11,7 @@ import 'package:modern_grocery/ui/auth_/enter_screen.dart';
 import 'package:modern_grocery/ui/location/location_page.dart';
 import 'package:modern_grocery/widgets/app_color.dart';
 import 'package:modern_grocery/widgets/fontstyle.dart';
+import 'package:modern_grocery/widgets/responsive.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -217,13 +218,16 @@ class _VerifyScreenState extends State<VerifyScreen> {
                 },
               ),
             ),
-            body: SingleChildScrollView(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 23.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(height: 100.h),
+            body: SafeArea(
+              child: SingleChildScrollView(
+                child: ResponsiveBody(
+                  maxWidth: 540,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 23.w),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(height: 64.h),
                     Text(
                       languageService.getString('enter_verification_code'),
                       style: GoogleFonts.poppins(
@@ -341,6 +345,8 @@ class _VerifyScreenState extends State<VerifyScreen> {
                     ),
                     SizedBox(height: 40.h),
                   ],
+                ),
+                ),
                 ),
               ),
             ),
