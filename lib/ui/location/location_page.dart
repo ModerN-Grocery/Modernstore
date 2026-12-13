@@ -171,80 +171,113 @@ class _LocationPageState extends State<LocationPage> {
                       textAlign: TextAlign.center,
                     ),
                     SizedBox(height: 16.h),
-                    Text(
-                      languageService.getString('location_description'),
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.poppins(
-                        color: const Color(0x8CFCF8E8),
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w500,
-                        letterSpacing: 0.11,
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 12.w),
+                      child: Text(
+                        languageService.getString('location_description'),
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.poppins(
+                          color: const Color(0xB3FCF8E8),
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w400,
+                          height: 1.5,
+                          letterSpacing: 0.11,
+                        ),
                       ),
                     ),
-                    SizedBox(height: 50.h),
+                    SizedBox(height: 44.h),
                     SizedBox(
-                      width: 332.w,
-                      height: 61.h,
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFFF5E9B5),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10.r),
-                            side: const BorderSide(
-                                width: 2, color: Color(0xFFFCF8E8)),
-                          ),
+                      width: double.infinity,
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: 340.w,
+                          minHeight: 56.h,
                         ),
-                        onPressed: _isRequestingLocation
-                            ? null
-                            : () => _handleContinueLocation(languageService),
-                        child: _isRequestingLocation
-                            ? SizedBox(
-                                width: 24.w,
-                                height: 24.w,
-                                child: const CircularProgressIndicator(
-                                  strokeWidth: 2.5,
-                                  color: Color(0xFF0A0808),
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFFF5E9B5),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 20.w,
+                              vertical: 14.h,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10.r),
+                              side: const BorderSide(
+                                  width: 2, color: Color(0xFFFCF8E8)),
+                            ),
+                          ),
+                          onPressed: _isRequestingLocation
+                              ? null
+                              : () => _handleContinueLocation(languageService),
+                          child: _isRequestingLocation
+                              ? SizedBox(
+                                  width: 24.w,
+                                  height: 24.w,
+                                  child: const CircularProgressIndicator(
+                                    strokeWidth: 2.5,
+                                    color: Color(0xFF0A0808),
+                                  ),
+                                )
+                              : FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    languageService
+                                        .getString('allow_location_access'),
+                                    maxLines: 1,
+                                    softWrap: false,
+                                    style: GoogleFonts.poppins(
+                                      color: const Color(0xFF0A0808),
+                                      fontSize: 18.sp,
+                                      fontWeight: FontWeight.w500,
+                                      letterSpacing: -0.5,
+                                    ),
+                                  ),
                                 ),
-                              )
-                            : Text(
-                                languageService
-                                    .getString('allow_location_access'),
-                                style: GoogleFonts.poppins(
-                                  color: const Color(0xFF0A0808),
-                                  fontSize: 18.sp,
-                                  fontWeight: FontWeight.w500,
-                                  letterSpacing: -0.72,
-                                ),
-                              ),
+                        ),
                       ),
                     ),
                     SizedBox(height: 20.h),
                     SizedBox(
-                      width: 332.w,
-                      height: 61.h,
-                      child: OutlinedButton(
-                        style: OutlinedButton.styleFrom(
-                          backgroundColor: const Color(0xFF0A0808),
-                          side: const BorderSide(
-                              color: Color(0xFFFCF8E8), width: 2),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10.r),
-                          ),
+                      width: double.infinity,
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: 340.w,
+                          minHeight: 56.h,
                         ),
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => const ManualLocation()),
-                          );
-                        },
-                        child: Text(
-                          languageService.getString('enter_location_manually'),
-                          style: GoogleFonts.poppins(
-                            color: const Color(0xFFFCF8E8),
-                            fontSize: 18.sp,
-                            fontWeight: FontWeight.w500,
-                            letterSpacing: -0.72,
+                        child: OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                            backgroundColor: const Color(0xFF0A0808),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 20.w,
+                              vertical: 14.h,
+                            ),
+                            side: const BorderSide(
+                                color: Color(0xFFFCF8E8), width: 2),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10.r),
+                            ),
+                          ),
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => const ManualLocation()),
+                            );
+                          },
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              languageService
+                                  .getString('enter_location_manually'),
+                              maxLines: 1,
+                              softWrap: false,
+                              style: GoogleFonts.poppins(
+                                color: const Color(0xFFFCF8E8),
+                                fontSize: 18.sp,
+                                fontWeight: FontWeight.w500,
+                                letterSpacing: -0.5,
+                              ),
+                            ),
                           ),
                         ),
                       ),

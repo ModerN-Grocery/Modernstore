@@ -50,7 +50,7 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Modern Grocery uses your location to check delivery availability in your area and accurately deliver your grocery orders.</string>
+	<string>Modern Grocery needs access to your location while using the app to detect your delivery address, check store and product availability in your area, and ensure accurate doorstep delivery of your grocery orders.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Modern Grocery uses your photo library so you can choose a profile picture.</string>
 	<key>NSCameraUsageDescription</key>

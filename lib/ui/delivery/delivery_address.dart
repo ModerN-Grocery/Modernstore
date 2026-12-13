@@ -419,6 +419,7 @@ class _DeliveryAddressState extends State<DeliveryAddress> {
                 ),
               ),
             ),
+            ),
             bottomNavigationBar: SafeArea(
               child: Padding(
                 padding: EdgeInsets.all(16.w),
@@ -483,7 +484,6 @@ class _DeliveryAddressState extends State<DeliveryAddress> {
                             ),
                     ),
                   ),
-                ),
                 ),
               ),
             ),

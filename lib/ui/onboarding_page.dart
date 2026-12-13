@@ -108,12 +108,18 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         ),
                         SizedBox(height: 44.h),
                         Center(
-                          child: SizedBox(
-                            width: 170.w,
-                            height: 56.h,
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              minWidth: 190.w,
+                              minHeight: 54.h,
+                            ),
                             child: ElevatedButton(
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: appColor.textColor3,
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 28.w,
+                                  vertical: 14.h,
+                                ),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(10.r),
                                   side: const BorderSide(
@@ -129,12 +135,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
                               child: Text(
                                 AppLocalizations.getString('get_started',
                                     languageService.currentLanguage),
+                                maxLines: 1,
+                                softWrap: false,
                                 // --- REFACTORED STYLE ---
                                 style: fontStyles.primaryTextStyle.copyWith(
                                   color: appColor.textColor2,
                                   fontSize: 18.sp,
                                   fontWeight: FontWeight.w400,
-                                  height: 1.41,
                                   letterSpacing: -0.50,
                                 ),
                               ),

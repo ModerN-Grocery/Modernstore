@@ -134,7 +134,7 @@ class AppLocalizations {
 // LocationPage
       'select_your_location': 'Select Your Location',
       'location_description':
-          'Share your location to check delivery availability and suggest nearby products in your area.',
+          'Allow location access to detect your delivery address, check delivery availability in your area, and deliver your grocery orders accurately.',
       'allow_location_access': 'Continue',
       'enter_location_manually': 'Enter Location Manually',
       'location_permission_title': 'Location Access',
@@ -386,7 +386,7 @@ class AppLocalizations {
 // LocationPage
       'select_your_location': 'अपना स्थान चुनें',
       'location_description':
-          'अपने क्षेत्र में डिलीवरी उपलब्धता जांचने और नजदीकी उत्पाद देखने के लिए अपना स्थान साझा करें।',
+          'अपने क्षेत्र में डिलीवरी पता पहचानने, डिलीवरी उपलब्धता जांचने और ऑर्डर सही पते पर पहुंचाने के लिए स्थान अनुमति दें।',
       'allow_location_access': 'जारी रखें',
       'enter_location_manually': 'स्थान मैन्युअल रूप से दर्ज करें',
       'location_permission_title': 'स्थान अनुमति',
@@ -698,7 +698,7 @@ class AppLocalizations {
 // LocationPage
       'select_your_location': 'നിങ്ങളുടെ സ്ഥലം തിരഞ്ഞെടുക്കുക',
       'location_description':
-          'നിങ്ങളുടെ പ്രദേശത്തെ ഡെലിവറി ലഭ്യത പരിശോധിക്കാനും അടുത്തുള്ള ഉൽപ്പന്നങ്ങൾ കണ്ടെത്താനും നിങ്ങളുടെ സ്ഥലം പങ്കിടുക.',
+          'നിങ്ങളുടെ ഡെലിവറി വിലാസം കണ്ടെത്താനും, പ്രദേശത്തെ ഡെലിവറി ലഭ്യത പരിശോധിക്കാനും, ഓർഡറുകൾ കൃത്യമായി എത്തിക്കാനും ലൊക്കേഷൻ അനുമതി നൽകുക.',
       'allow_location_access': 'തുടരുക',
       'enter_location_manually': 'സ്ഥലം മാനുവലായി നൽകുക',
       'location_permission_title': 'ലൊക്കേഷൻ അനുമതി',

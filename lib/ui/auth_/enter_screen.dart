@@ -288,8 +288,11 @@ class _EnterScreenState extends State<EnterScreen> {
                         children: [
                           // Country code dropdown
                           Container(
-                            width: 0.2 * screenWidth,
-                            height: 54.h,
+                            constraints: BoxConstraints(
+                              minWidth: 102.w,
+                              minHeight: 54.h,
+                            ),
+                            padding: EdgeInsets.symmetric(horizontal: 10.w),
                             decoration: ShapeDecoration(
                               color: appColor.textColor3, // Use appColor
                               shape: RoundedRectangleBorder(
@@ -298,56 +301,54 @@ class _EnterScreenState extends State<EnterScreen> {
                                 borderRadius: BorderRadius.circular(10),
                               ),
                             ),
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(vertical: 1.h),
+                            child: DropdownButtonHideUnderline(
                               child: DropdownButton<String>(
                                 value: selectedCountryFlag,
                                 icon: Icon(Icons.arrow_drop_down,
                                     color: appColor.iconColor), // Use appColor
-                                isExpanded: true,
-                                underline: Container(),
+                                isExpanded: false,
                                 dropdownColor: appColor.textColor3,
                                 items: [
                                   DropdownMenuItem(
                                     value: '🇮🇳',
-                                    child: Center(
-                                      child: Text(
-                                        '🇮🇳 +91',
-                                        // --- REFACTORED STYLE ---
-                                        style: fontStyles.primaryTextStyle
-                                            .copyWith(
-                                          color: appColor.textColor,
-                                          fontSize: 18.sp,
-                                          fontWeight: FontWeight.w500,
-                                        ),
+                                    child: Text(
+                                      '🇮🇳 +91',
+                                      maxLines: 1,
+                                      softWrap: false,
+                                      // --- REFACTORED STYLE ---
+                                      style: fontStyles.primaryTextStyle
+                                          .copyWith(
+                                        color: appColor.textColor,
+                                        fontSize: 16.sp,
+                                        fontWeight: FontWeight.w500,
                                       ),
                                     ),
                                   ),
                                   DropdownMenuItem(
                                     value: '🇺🇸',
-                                    child: Center(
-                                      child: Text(
-                                        '🇺🇸 +1',
-                                        // --- REFACTORED STYLE ---
-                                        style: fontStyles.primaryTextStyle
-                                            .copyWith(
-                                          color: appColor.textColor,
-                                          fontSize: 18.sp,
-                                        ),
+                                    child: Text(
+                                      '🇺🇸 +1',
+                                      maxLines: 1,
+                                      softWrap: false,
+                                      // --- REFACTORED STYLE ---
+                                      style: fontStyles.primaryTextStyle
+                                          .copyWith(
+                                        color: appColor.textColor,
+                                        fontSize: 16.sp,
                                       ),
                                     ),
                                   ),
                                   DropdownMenuItem(
                                     value: '🇬🇧',
-                                    child: Center(
-                                      child: Text(
-                                        '🇬🇧 +44',
-                                        // --- REFACTORED STYLE ---
-                                        style: fontStyles.primaryTextStyle
-                                            .copyWith(
-                                          color: appColor.textColor,
-                                          fontSize: 18.sp,
-                                        ),
+                                    child: Text(
+                                      '🇬🇧 +44',
+                                      maxLines: 1,
+                                      softWrap: false,
+                                      // --- REFACTORED STYLE ---
+                                      style: fontStyles.primaryTextStyle
+                                          .copyWith(
+                                        color: appColor.textColor,
+                                        fontSize: 16.sp,
                                       ),
                                     ),
                                   ),
