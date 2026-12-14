@@ -100,15 +100,19 @@ class ApiClient {
       print('Response: ${response.body}');
     }
     if (response.statusCode == 401) {
-      log('Unauthorized - redirecting to login');
+      if (token != null && token.isNotEmpty) {
+        log('Unauthorized - redirecting to login');
 
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.clear();
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.clear();
 
-      navigatorKey.currentState?.pushAndRemoveUntil(
-        MaterialPageRoute(builder: (_) => EnterScreen()),
-        (route) => false,
-      );
+        navigatorKey.currentState?.pushAndRemoveUntil(
+          MaterialPageRoute(builder: (_) => EnterScreen()),
+          (route) => false,
+        );
+      } else {
+        log('Unauthorized in guest mode (no token) on $path');
+      }
 
       throw ApiException('Unauthorized', 401);
     }

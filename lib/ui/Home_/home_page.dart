@@ -11,6 +11,7 @@ import 'package:modern_grocery/bloc/Product_/offerproduct/offerproduct_bloc.dart
 import 'package:modern_grocery/localization/app_localizations.dart';
 import 'package:modern_grocery/services/language_service.dart';
 import 'package:modern_grocery/ui/Home_/all_categories_page.dart';
+import 'package:modern_grocery/ui/auth_/enter_screen.dart';
 import 'package:modern_grocery/ui/bottom_navigationbar.dart';
 import 'package:modern_grocery/ui/products/Product_list.dart';
 import 'package:modern_grocery/ui/products/product_details.dart';
@@ -38,6 +39,7 @@ class _HomePageState extends State<HomePage>
   final ValueNotifier<int> _currentBannerNotifier = ValueNotifier<int>(0);
   final CarouselSliderController _carouselController =
       CarouselSliderController();
+  bool _isGuest = false;
 
   @override
   bool get wantKeepAlive => true;
@@ -54,20 +56,100 @@ class _HomePageState extends State<HomePage>
     super.dispose();
   }
 
-  Future<void> _checkTokenAndFetchData() async {
+  Future<void> _checkTokenAndFetchData({bool forceRefresh = false}) async {
     final prefs = await SharedPreferences.getInstance();
     final token = prefs.getString('token');
-     final role = prefs.getString('role');
-    final userType = prefs.getString('userType');
-    final isAdminFlag = prefs.getBool('isAdmin');
-   final UserId = prefs.getString('userId') ?? '';
-
-    // Fetch data when the widget initializes
-    if (mounted) {
-      BlocProvider.of<GetAllCategoriesBloc>(context).add(fetchGetAllCategories());
-      BlocProvider.of<GetAllBannerBloc>(context).add(FetchGetAllBannerEvent());
-      BlocProvider.of<OfferproductBloc>(context).add(fetchOfferproductEvent());
+    final isGuest = token == null || token.isEmpty;
+    if (mounted && _isGuest != isGuest) {
+      setState(() => _isGuest = isGuest);
+    } else {
+      _isGuest = isGuest;
     }
+
+    // Fetch data only when needed to avoid redundant rebuilds/lag
+    if (mounted) {
+      final categoriesBloc = BlocProvider.of<GetAllCategoriesBloc>(context);
+      final bannerBloc = BlocProvider.of<GetAllBannerBloc>(context);
+      final offerBloc = BlocProvider.of<OfferproductBloc>(context);
+
+      if (forceRefresh || categoriesBloc.state is! GetAllCategoriesLoaded) {
+        categoriesBloc.add(fetchGetAllCategories());
+      }
+      if (forceRefresh || bannerBloc.state is! GetAllBannerLoaded) {
+        bannerBloc.add(FetchGetAllBannerEvent());
+      }
+      if (forceRefresh || offerBloc.state is! OfferproductLoaded) {
+        offerBloc.add(fetchOfferproductEvent());
+      }
+    }
+  }
+
+  Future<bool> _ensureLoggedIn(LanguageService languageService) async {
+    final prefs = await SharedPreferences.getInstance();
+    final token = prefs.getString('token');
+    if (token != null && token.isNotEmpty) {
+      return true;
+    }
+    if (!mounted) return false;
+
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: const Color(0xFF1C1C1C),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16.r),
+          side: const BorderSide(color: Color(0xFFF5E9B5), width: 1),
+        ),
+        title: Text(
+          languageService.getString('please_login'),
+          style: GoogleFonts.poppins(
+            color: const Color(0xFFF5E9B5),
+            fontSize: 18.sp,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        content: Text(
+          languageService.getString('skip_warning_message'),
+          style: GoogleFonts.poppins(
+            color: Colors.white70,
+            fontSize: 14.sp,
+            height: 1.5,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(
+              languageService.getString('cancel'),
+              style: GoogleFonts.poppins(color: Colors.white70),
+            ),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFFF5E9B5),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8.r),
+              ),
+            ),
+            onPressed: () {
+              Navigator.of(dialogContext).pop();
+              Navigator.of(context).pushAndRemoveUntil(
+                MaterialPageRoute(builder: (_) => const EnterScreen()),
+                (route) => false,
+              );
+            },
+            child: Text(
+              languageService.getString('login'),
+              style: GoogleFonts.poppins(
+                color: const Color(0xFF0A0808),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    return false;
   }
 
   @override
@@ -81,20 +163,22 @@ class _HomePageState extends State<HomePage>
           backgroundColor: const Color(
               0xFF0A0909), // Set background color for the whole screen
           body: RefreshIndicator(
-            onRefresh:
-                _checkTokenAndFetchData, // Call the data fetching method on pull-to-refresh
+            onRefresh: () => _checkTokenAndFetchData(
+                forceRefresh: true), // Call the data fetching method on pull-to-refresh
             color: appColor.iconColor, // Customize the refresh indicator color
             backgroundColor: Colors
                 .grey[900], // Customize the background of the refresh indicator
             child: SafeArea(
-              child: SingleChildScrollView(
-                physics:
-                    const AlwaysScrollableScrollPhysics(), // Ensure scroll physics for RefreshIndicator
-                child: ResponsiveBody(
-                  maxWidth: 1120,
-                  child: Column(
-                  children: [
-                    SizedBox(height: 16.h),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1120),
+                  child: CustomScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    slivers: [
+                      SliverToBoxAdapter(
+                        child: Column(
+                          children: [
+                            SizedBox(height: 16.h),
                     // Location and Search Bar
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -111,10 +195,11 @@ class _HomePageState extends State<HomePage>
                               ),
                               IconButton(
                                 padding: EdgeInsetsDirectional.zero,
-                                onPressed: () {
-                                  // if (widget.onFavTap != null) {
-                                  //   widget.onFavTap!();
-                                  // }
+                                onPressed: () async {
+                                  if (!await _ensureLoggedIn(languageService)) {
+                                    return;
+                                  }
+                                  if (!mounted) return;
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
@@ -214,6 +299,78 @@ class _HomePageState extends State<HomePage>
                               }
 
                               if (state is GetAllBannerError) {
+                                final isAuthError = _isGuest ||
+                                    state.errorMessage
+                                        .contains('Unauthorized') ||
+                                    state.errorMessage
+                                        .contains('Authentication');
+                                if (isAuthError) {
+                                  return Container(
+                                    height: 190.h,
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 20.w, vertical: 16.h),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFF1C1C1C),
+                                      borderRadius: BorderRadius.circular(12.r),
+                                      border: Border.all(
+                                        color: const Color(0x4DF5E9B5),
+                                        width: 1,
+                                      ),
+                                    ),
+                                    child: Center(
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Icon(
+                                            Icons.lock_outline,
+                                            color: const Color(0xFFF5E9B5),
+                                            size: 36.sp,
+                                          ),
+                                          SizedBox(height: 10.h),
+                                          Text(
+                                            AppLocalizations.getString(
+                                                'please_login', lang),
+                                            style: GoogleFonts.poppins(
+                                              color: const Color(0xFFFCF8E8),
+                                              fontSize: 15.sp,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                          SizedBox(height: 12.h),
+                                          ElevatedButton(
+                                            style: ElevatedButton.styleFrom(
+                                              backgroundColor:
+                                                  const Color(0xFFF5E9B5),
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(10.r),
+                                              ),
+                                            ),
+                                            onPressed: () {
+                                              Navigator.of(context)
+                                                  .pushAndRemoveUntil(
+                                                MaterialPageRoute(
+                                                    builder: (_) =>
+                                                        const EnterScreen()),
+                                                (route) => false,
+                                              );
+                                            },
+                                            child: Text(
+                                              languageService
+                                                  .getString('login'),
+                                              style: GoogleFonts.poppins(
+                                                color: const Color(0xFF0A0808),
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                }
                                 return Container(
                                   height: 200.h,
                                   decoration: BoxDecoration(
@@ -238,12 +395,8 @@ class _HomePageState extends State<HomePage>
                                         ),
                                         SizedBox(height: 5.h),
                                         Text(
-                                          state.errorMessage
-                                                  .contains('Authentication')
-                                              ? AppLocalizations.getString(
-                                                  'please_login', lang)
-                                              : AppLocalizations.getString(
-                                                  'try_again_later', lang),
+                                          AppLocalizations.getString(
+                                              'try_again_later', lang),
                                           style: fontStyles.errorstyle2,
                                           textAlign: TextAlign.center,
                                         ),
@@ -443,6 +596,21 @@ class _HomePageState extends State<HomePage>
                           );
                         }
                         if (state is GetAllCategoriesError) {
+                          if (_isGuest) {
+                            return Padding(
+                              padding: EdgeInsets.symmetric(vertical: 12.h),
+                              child: Center(
+                                child: Text(
+                                  AppLocalizations.getString(
+                                      'please_login', lang),
+                                  style: GoogleFonts.poppins(
+                                    color: Colors.white70,
+                                    fontSize: 13.sp,
+                                  ),
+                                ),
+                              ),
+                            );
+                          }
                           return Center(
                               child: Text(
                                   AppLocalizations.getString(
@@ -565,285 +733,136 @@ class _HomePageState extends State<HomePage>
                       ),
                     ),
                     SizedBox(height: 0.h),
-
+                          ],
+                        ),
+                      ),
                     BlocBuilder<OfferproductBloc, OfferproductState>(
                       builder: (context, state) {
                         if (state is OfferproductLoading) {
-                          return _buildshimmer();
+                          return SliverToBoxAdapter(child: _buildshimmer());
                         }
-//////////////////////////////////////////
 
                         if (state is OfferproductLoaded) {
                           final bestDeals =
                               BlocProvider.of<OfferproductBloc>(context)
                                   .offerproductModel;
+                          final items = bestDeals.data ?? [];
 
-                          print('bloc loaded successfully');
-
-                          return GridView.builder(
+                          return SliverPadding(
                             padding: EdgeInsets.symmetric(
                                 horizontal: 24.w, vertical: 8.h),
-                            shrinkWrap: true,
-                            physics:
-                                const NeverScrollableScrollPhysics(), // if inside another scroll
-                            itemCount: bestDeals.data?.length ?? 0,
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: Responsive.gridColumns(context),
-                              crossAxisSpacing: 12.w,
-                              mainAxisSpacing: 12.h,
-                              mainAxisExtent:
-                                  Responsive.productMainAxisExtent(context),
-                            ),
-                            itemBuilder: (context, index) {
-                              final product = bestDeals.data![index];
-
-                              return GestureDetector(
-                                onTap: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => ProductDetails(
-                                        productId: product.id.toString(),
-                                      ),
+                            sliver: SliverGrid(
+                              gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount:
+                                    Responsive.gridColumns(context),
+                                crossAxisSpacing: 12.w,
+                                mainAxisSpacing: 12.h,
+                                mainAxisExtent:
+                                    Responsive.productMainAxisExtent(context),
+                              ),
+                              delegate: SliverChildBuilderDelegate(
+                                (context, index) {
+                                  final product = items[index];
+                                  return GestureDetector(
+                                    onTap: () async {
+                                      if (!await _ensureLoggedIn(
+                                          languageService)) {
+                                        return;
+                                      }
+                                      if (!mounted) return;
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) => ProductDetails(
+                                            productId: product.id.toString(),
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                    child: ProductCard(
+                                      product: {
+                                        'name': (product.name ??
+                                                AppLocalizations.getString(
+                                                    'unknown', lang))
+                                            .toString(),
+                                        'basePrice': product.basePrice,
+                                        'discountPercentage':
+                                            product.discountPercentage,
+                                        'rating': product.v ?? 0,
+                                        'image':
+                                            (product.images?.isNotEmpty ??
+                                                    false)
+                                                ? product.images![0].toString()
+                                                : 'assets/placeholder.png',
+                                      },
                                     ),
                                   );
                                 },
-                                child: ProductCard(
-                                  product: {
-                                    'name': (product.name ??
-                                            AppLocalizations.getString(
-                                                'unknown', lang))
-                                        .toString(),
-                                    'basePrice': product.basePrice,
-                                    'discountPercentage':
-                                        product.discountPercentage,
-                                    'rating': product.v ?? 0,
-                                    'image':
-                                        (product.images?.isNotEmpty ?? false)
-                                            ? product.images![0].toString()
-                                            : 'assets/placeholder.png',
-                                  },
-                                ),
-                              );
-                            },
+                                childCount: items.length,
+                              ),
+                            ),
                           );
                         } else if (state is OfferproductError) {
-                          return Center(
-                              child: Text(
-                                  AppLocalizations.getString(
-                                      'failed_load_deals', lang),
-                                  style: GoogleFonts.poppins(
-                                      color: Colors.white)));
+                          return SliverToBoxAdapter(
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 24.w, vertical: 24.h),
+                              child: Center(
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      _isGuest
+                                          ? AppLocalizations.getString(
+                                              'please_login', lang)
+                                          : AppLocalizations.getString(
+                                              'failed_load_deals', lang),
+                                      textAlign: TextAlign.center,
+                                      style: GoogleFonts.poppins(
+                                          color: Colors.white),
+                                    ),
+                                    if (_isGuest) ...[
+                                      SizedBox(height: 12.h),
+                                      ElevatedButton(
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor:
+                                              const Color(0xFFF5E9B5),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(10.r),
+                                          ),
+                                        ),
+                                        onPressed: () {
+                                          Navigator.of(context)
+                                              .pushAndRemoveUntil(
+                                            MaterialPageRoute(
+                                                builder: (_) =>
+                                                    const EnterScreen()),
+                                            (route) => false,
+                                          );
+                                        },
+                                        child: Text(
+                                          languageService.getString('login'),
+                                          style: GoogleFonts.poppins(
+                                            color: const Color(0xFF0A0808),
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
                         } else {
-                          return const SizedBox.shrink();
+                          return const SliverToBoxAdapter(
+                              child: SizedBox.shrink());
                         }
                       },
                     ),
-                    //     //     Beverages Section
-                    // Padding(
-                    // padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    // child: Row(
-                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    // children: [
-                    // Text(
-                    // AppLocalizations.getString('beverages', lang),
-                    // style: GoogleFonts.poppins(
-                    // color: const Color(0xFFFCF8E8),
-                    // fontSize: 18.sp,
-                    // fontWeight: FontWeight.w600,
-                    // ),
-                    // ),
-                    // TextButton(
-                    // onPressed: () {
-                    // Navigator.push(
-                    // context,
-                    // MaterialPageRoute(
-                    // builder: (context) => const Product_list(
-                    // CategoryId: '67fb1aa6b49a18abdf26144e',
-                    // nav_type: 'home')),
-                    // );
-                    // },
-                    // child: Text(
-                    // AppLocalizations.getString('see_all', lang),
-                    // style:
-                    // GoogleFonts.poppins(color: Color(0xFFDDD2A3)),
-                    // ),
-                    // ),
-                    // ],
-                    // ),
-                    // ),
-                    // SizedBox(height: 26.h),
-
-                    // BlocBuilder<GetCategoryProductsBloc,
-                    // GetCategoryProductsState>(
-                    // builder: (context, state) {
-                    // if (state is GetCategoryProductsLoading) {
-                    // return _buildshimmer();
-                    // } else if (state is GetCategoryProductsLoaded) {
-                    // final beverages = context
-                    // .read<GetCategoryProductsBloc>()
-                    // .getCategoryProductsModel;
-
-                    //   //    Check if data exists and is not empty
-                    // if (beverages.data == null ||
-                    // beverages.data!.isEmpty) {
-                    // return Text(
-                    // AppLocalizations.getString(
-                    // 'no_beverages', lang),
-                    // style:
-                    // GoogleFonts.poppins(color: Colors.white));
-                    // }
-
-                    // return SizedBox(
-                    // height: 200.h,
-                    // child: ListView.builder(
-                    // scrollDirection: Axis.horizontal,
-                    // itemCount: beverages.data?.length ?? 0,
-                    // itemBuilder: (context, index) {
-                    // return Padding(
-                    // padding: EdgeInsets.only(
-                    // left: index == 0 ? 20.w : 10.w,
-                    // right: 10.w,
-                    // ),
-                    // child: GestureDetector(
-                    // onTap: () {
-                    // Navigator.push(
-                    // context,
-                    // MaterialPageRoute(
-                    // builder: (context) => ProductDetails(
-                    // productId:
-                    // beverages.data![index].id ?? '',
-                    // ),
-                    // ),
-                    // );
-                    // },
-                    // child: ProductCard(
-                    // product:
-                    // beverages.data![index].toJson()),
-                    // ),
-                    // );
-                    // },
-                    // ),
-                    // );
-                    // } else if (state is GetCategoryProductsError) {
-                    // return Center(
-                    // child: Text(
-                    // AppLocalizations.getString(
-                    // 'failed_load_beverages', lang),
-                    // style: GoogleFonts.poppins(
-                    // color: Colors.white)));
-                    // } else {
-                    // return const SizedBox.shrink();
-                    // }
-                    // },
-                    // ),
-
-                    //       //      Vegetables Section
-                    // Padding(
-                    // padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    // child: Row(
-                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    // children: [
-                    // Text(
-                    // AppLocalizations.getString('vegetables', lang),
-                    // style: GoogleFonts.poppins(
-                    // color: const Color(0xFFFCF8E8),
-                    // fontSize: 18.sp,
-                    // fontWeight: FontWeight.w600,
-                    // ),
-                    // ),
-                    // TextButton(
-                    // onPressed: () {
-                    // Navigator.push(
-                    // context,
-                    // MaterialPageRoute(
-                    // builder: (context) => const Product_list(
-                    // CategoryId:
-                    // '67ec290adaa2fb3cd2af3a2a', // Use a special identifier for offers
-                    // nav_type: 'home')),
-                    // );
-                    // },
-                    // child: Text(
-                    // AppLocalizations.getString('see_all', lang),
-                    // style:
-                    // GoogleFonts.poppins(color: Color(0xFFDDD2A3)),
-                    // ),
-                    // ),
-                    // ],
-                    // ),
-                    // ),
-                    // SizedBox(height: 26.h),
-                    // BlocBuilder<GetCategoryProductsBloc,
-                    // GetCategoryProductsState>(
-                    // builder: (context, state) {
-                    // if (state is GetCategoryProductsLoading) {
-                    // return _buildshimmer();
-                    // } else if (state is GetCategoryProductsLoaded) {
-                    // final vegetables = context
-                    // .read<GetCategoryProductsBloc>()
-                    // .getCategoryProductsModel;
-
-                    //     //       Check if data exists and is not empty
-                    // if (vegetables.data!.isEmpty) {
-                    // return Center(
-                    // child: Text(
-                    // AppLocalizations.getString(
-                    // 'no_vegetables', lang),
-                    // style: GoogleFonts.poppins(
-                    // color: Colors.white,
-                    // ),
-                    // ),
-                    // );
-                    // }
-
-                    // return SizedBox(
-                    // height: 200.h,
-                    // child: ListView.builder(
-                    // scrollDirection: Axis.horizontal,
-                    // itemCount: vegetables.data?.length ?? 0,
-                    // itemBuilder: (context, index) {
-                    // return Padding(
-                    // padding: EdgeInsets.only(
-                    // left: index == 0 ? 20.w : 10.w,
-                    // right: 10.w,
-                    // ),
-                    // child: GestureDetector(
-                    // onTap: () {
-                    // Navigator.push(
-                    // context,
-                    // MaterialPageRoute(
-                    // builder: (context) => ProductDetails(
-                    // productId:
-                    // vegetables.data![index].id ??
-                    // '',
-                    // ),
-                    // ),
-                    // );
-                    // },
-                    // child: ProductCard(
-                    // product: vegetables.data![index].toJson(),
-                    // ),
-                    // ),
-                    // );
-                    // },
-                    // ),
-                    // );
-                    // } else if (state is GetCategoryProductsError) {
-                    // return Center(
-                    // child: Text(
-                    // AppLocalizations.getString(
-                    // 'failed_load_vegetables', lang),
-                    // style: GoogleFonts.poppins(color: Colors.white),
-                    // ),
-                    // );
-                    //  else {
-                    // return const SizedBox.shrink();
-                    // }
-                    // },
-                    // ),
-                  ],
-                ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -855,7 +874,8 @@ class _HomePageState extends State<HomePage>
 
   // Helper widget to show a standard error image
   Widget _buildErrorImage(String lang) {
-    return Container(
+    return RepaintBoundary(
+      child: Container(
       decoration: BoxDecoration(
         color: Colors.grey[800],
         borderRadius: BorderRadius.circular(8.0.r),
@@ -875,7 +895,8 @@ class _HomePageState extends State<HomePage>
               color: Colors.grey[400],
             ),
           ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -901,10 +922,8 @@ class ProductCard extends StatelessWidget {
         height: double.infinity,
         memCacheWidth: 350,
         memCacheHeight: 350,
-        placeholder: (context, url) => Shimmer.fromColors(
-          baseColor: Colors.grey[800]!,
-          highlightColor: Colors.grey[700]!,
-          child: Container(color: Colors.grey[800]),
+        placeholder: (context, url) => Container(
+          color: Colors.grey[850],
         ),
         errorWidget: (context, url, error) => Image.asset(
           'assets/placeholder.png', // Fallback
@@ -943,7 +962,8 @@ class ProductCard extends StatelessWidget {
         ? basePrice * (1 - discountPercentage / 100)
         : basePrice;
 
-    return Container(
+    return RepaintBoundary(
+      child: Container(
       width: 140.w,
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
@@ -1064,7 +1084,8 @@ class ProductCard extends StatelessWidget {
                 ),
             ],
           ),
-        ],
+          ],
+        ),
       ),
     );
   }

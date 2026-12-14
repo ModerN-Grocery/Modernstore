@@ -51,6 +51,7 @@ class _DashboardState extends State<Dashboard> {
   }
 
   int _currrentBanner = 0;
+  bool _isPickingBannerImage = false;
 
   @override
   Widget build(BuildContext context) {
@@ -350,14 +351,25 @@ class _DashboardState extends State<Dashboard> {
                 child: InkWell(
                   borderRadius: BorderRadius.circular(20.r),
                   onTap: () async {
-                    final picker = ImagePicker();
-                    final pickedFile = await picker.pickImage(
-                      source: ImageSource.gallery,
-                      imageQuality: 80, // Optional: compress for faster upload
-                    );
+                    if (_isPickingBannerImage) return;
+                    _isPickingBannerImage = true;
+                    XFile? pickedFile;
+                    try {
+                      final picker = ImagePicker();
+                      pickedFile = await picker.pickImage(
+                        source: ImageSource.gallery,
+                        imageQuality: 80, // Optional: compress for faster upload
+                      );
+                    } catch (e) {
+                      debugPrint('Banner image pick error: $e');
+                    } finally {
+                      _isPickingBannerImage = false;
+                    }
 
                     // 1. Close dialog first
-                    Navigator.of(dialogContext).pop();
+                    if (dialogContext.mounted) {
+                      Navigator.of(dialogContext).pop();
+                    }
 
                     // 2. Check if mounted and file is not null
                     if (pickedFile != null && mounted) {
@@ -365,7 +377,7 @@ class _DashboardState extends State<Dashboard> {
                       Navigator.push(
                         pageContext,
                         MaterialPageRoute(
-                          builder: (ctx) => RecentPage(imagePath: pickedFile.path),
+                          builder: (ctx) => RecentPage(imagePath: pickedFile!.path),
                         ),
                       );
                     }
